@@ -121,7 +121,8 @@ The system was evaluated against the 5 official Project 1 assignment questions w
 > 
 > **Reference**: `HR Manual, [G] Leave Policy, Page 60`
 
-![Q1 Screenshot](screenshots/q1.png)
+<img width="499" height="818" alt="Screenshot 2026-10-23 at 4 20 56 PM" src="https://github.com/user-attachments/assets/0d6afcfe-abb8-4ff5-a284-d1c7c5d34a66" />
+
 
 ---
 
@@ -133,7 +134,8 @@ The system was evaluated against the 5 official Project 1 assignment questions w
 > 
 > **Reference**: `[B] Probation Policy, Page 42`
 
-![Q2 Screenshot](screenshots/q2.png)
+<img width="593" height="450" alt="Screenshot 2026-10-23 at 4 21 24 PM" src="https://github.com/user-attachments/assets/cbc80b93-577e-45ab-a026-1a4182348648" />
+
 
 ---
 
@@ -145,7 +147,8 @@ The system was evaluated against the 5 official Project 1 assignment questions w
 > 
 > *(The policy manual mentions medical reimbursement and insurance eligibility, but does not state the exact numeric premium amount, correctly triggering the strict grounding safeguard).*
 
-![Q3 Screenshot](screenshots/q3.png)
+<img width="598" height="344" alt="Screenshot 2026-10-23 at 4 22 18 PM" src="https://github.com/user-attachments/assets/5d3ebfb0-b8a7-462b-9eb4-69c3c3770d37" />
+
 
 ---
 
@@ -157,7 +160,8 @@ The system was evaluated against the 5 official Project 1 assignment questions w
 > 
 > *(Correctly rejected out-of-scope external knowledge with zero hallucinations).*
 
-![Q4 Screenshot](screenshots/q4.png)
+<img width="661" height="298" alt="Screenshot 2026-10-23 at 4 22 42 PM" src="https://github.com/user-attachments/assets/8bf7e753-7ac9-45e0-9d89-7a03ab3e4df2" />
+
 
 ---
 
@@ -169,7 +173,8 @@ The system was evaluated against the 5 official Project 1 assignment questions w
 > 
 > **Reference**: `[G] Leave Policy - Maternity Leave (Leeway), Page 62`
 
-![Q5 Screenshot](screenshots/q5.png)
+<img width="622" height="355" alt="Screenshot 2026-10-23 at 4 23 21 PM" src="https://github.com/user-attachments/assets/04862d9f-d7b8-4fad-b277-7b692c5cba36" />
+
 
 ---
 
