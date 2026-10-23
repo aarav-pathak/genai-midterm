@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>Enso Group — HR Policy Voice & Chat Assistant</title>
+  <meta name="description" content="Official Enso Group HR Policy RAG Assistant. Grounded policy answers with 3D neural voice intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════════════════════════════════════════
+       TAILORED MINIMALIST DESIGN SYSTEM (NO EMOJIS, AIRY SPACING)
+       ══════════════════════════════════════════════════════════════════════════ */
+    :root {
+      --font-display:   'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body:      'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Dark Theme */
+      --bg-base:        #08070e;
+      --bg-surface:     rgba(18, 15, 28, 0.82);
+      --bg-card:        rgba(26, 22, 42, 0.72);
+      --bg-card-hover:  rgba(38, 32, 60, 0.85);
+      --bg-dock:        rgba(20, 17, 32, 0.92);
+      --bg-dock-border: rgba(162, 139, 249, 0.18);
+      --bg-input:       rgba(255, 255, 255, 0.05);
+
+      --border-subtle:  rgba(255, 255, 255, 0.08);
+      --border-glow:    rgba(138, 111, 232, 0.35);
+
+      --accent:         #8a6fe8;
+      --accent-light:   #b69eff;
+      --accent-glow:    rgba(138, 111, 232, 0.4);
+      --accent-grad:    linear-gradient(135deg, #7c5fe0 0%, #b07ef8 100%);
+      --orb-glow:       radial-gradient(circle, rgba(162,139,249,0.35) 0%, rgba(124,95,224,0.12) 50%, transparent 75%);
+
+      --text-title:     #f5f3ff;
+      --text-body:      #cfc8e6;
+      --text-muted:     #847c9e;
+
+      --ref-bg:         rgba(138, 111, 232, 0.12);
+      --ref-border:     #8a6fe8;
+      --ref-text:       #d8ccff;
+
+      --danger-bg:      rgba(239, 68, 68, 0.12);
+      --danger-border:  rgba(239, 68, 68, 0.35);
+      --danger-text:    #f87171;
+
+      --radius-app:     32px;
+      --radius-card:    20px;
+      --radius-dock:    34px;
+      --radius-pill:    9999px;
+
+      --shadow-dock:    0 20px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(162, 139, 249, 0.16);
+      --shadow-card:    0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-base:        #f3eefb;
+      --bg-surface:     rgba(255, 255, 255, 0.9);
+      --bg-card:        rgba(255, 255, 255, 0.92);
+      --bg-card-hover:  #ffffff;
+      --bg-dock:        rgba(255, 255, 255, 0.94);
+      --bg-dock-border: rgba(138, 111, 232, 0.25);
+      --bg-input:       rgba(240, 235, 255, 0.7);
+
+      --border-subtle:  rgba(138, 111, 232, 0.15);
+      --border-glow:    rgba(138, 111, 232, 0.4);
+
+      --text-title:     #17122b;
+      --text-body:      #473f61;
+      --text-muted:     #7d7596;
+
+      --ref-bg:         rgba(138, 111, 232, 0.08);
+      --ref-text:       #5d44b8;
+
+      --shadow-dock:    0 16px 40px rgba(110, 80, 180, 0.16), 0 0 0 1px rgba(138, 111, 232, 0.2);
+      --shadow-card:    0 8px 24px rgba(110, 80, 180, 0.08);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       BASE RESET
+       ══════════════════════════════════════════════════════════════════════════ */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-body);
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       SPACIOUS APP VIEWPORT CONTAINER
+       ══════════════════════════════════════════════════════════════════════════ */
+    .app-viewport {
+      position: relative;
+      z-index: 10;
+      width: 94%;
+      max-width: 660px;
+      height: 94vh;
+      max-height: 880px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      backdrop-filter: blur(48px) saturate(160%);
+      -webkit-backdrop-filter: blur(48px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-app);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-glow);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 680px) {
+      .app-viewport {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       HEADER
+       ══════════════════════════════════════════════════════════════════════════ */
+    .app-header {
+      padding: 18px 24px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(18, 15, 30, 0.35);
+      backdrop-filter: blur(20px);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .brand-meta h1 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-title);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-meta p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3a4;
+      box-shadow: 0 0 8px rgba(34, 211, 164, 0.7);
+    }
+
+    .header-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-header svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    .btn-header:hover {
+      background: var(--bg-card-hover);
+      color: var(--accent-light);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       VIEWS
+       ══════════════════════════════════════════════════════════════════════════ */
+    .view-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mode-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mode-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       SPACIOUS VOICE VIEW
+       ══════════════════════════════════════════════════════════════════════════ */
+    #view-voice {
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 24px 28px calc(105px + env(safe-area-inset-bottom, 16px));
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .voice-hero {
+      margin-top: 4px;
+    }
+
+    .voice-hero h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-title);
+      letter-spacing: -0.02em;
+    }
+
+    .voice-hero p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sphere-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sphere-ambient-ring {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: var(--orb-glow);
+      filter: blur(30px);
+      z-index: 1;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .sphere-stage.speaking .sphere-ambient-ring {
+      transform: scale(1.25);
+      opacity: 0.95;
+    }
+
+    #voice-sphere-canvas {
+      position: relative;
+      z-index: 2;
+      width: 220px;
+      height: 220px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #voice-sphere-canvas:hover {
+      transform: scale(1.05);
+    }
+
+    .voice-response-card {
+      width: 100%;
+      max-width: 480px;
+      min-height: 88px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-body);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voice-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .voice-card-content {
+      overflow-y: auto;
+      max-height: 130px;
+      word-break: break-word;
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 360px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .btn-start-talking {
+      width: 100%;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-start-talking svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .btn-start-talking:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px var(--accent-glow);
+    }
+
+    .btn-start-talking.listening {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5);
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .voice-status-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       SPACIOUS CHAT VIEW
+       ══════════════════════════════════════════════════════════════════════════ */
+    #view-chat {
+      padding-bottom: calc(75px + env(safe-area-inset-bottom, 12px));
+    }
+
+    .topics-section {
+      padding: 14px 22px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(18, 15, 30, 0.2);
+      flex-shrink: 0;
+    }
+
+    .topics-header {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topics-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+    }
+    .topics-row::-webkit-scrollbar { display: none; }
+
+    .topic-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-title);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .topic-pill .pill-badge {
+      font-size: 0.64rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(138, 111, 232, 0.22);
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .topic-pill:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(138, 111, 232, 0.2);
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+    .chat-stream::-webkit-scrollbar { width: 4px; }
+    .chat-stream::-webkit-scrollbar-thumb { background: rgba(138, 111, 232, 0.25); border-radius: 4px; }
+
+    .msg-wrap {
+      display: flex;
+      gap: 12px;
+      max-width: 84%;
+      animation: msgPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .msg-wrap.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg-wrap.bot  { align-self: flex-start; }
+
+    .msg-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .msg-wrap.bot .msg-avatar { background: var(--accent-grad); color: #fff; box-shadow: 0 3px 10px var(--accent-glow); }
+    .msg-wrap.user .msg-avatar { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 10px; }
+
+    .msg-bubble {
+      padding: 12px 18px;
+      border-radius: var(--radius-card);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .msg-wrap.bot .msg-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top-left-radius: 4px;
+      color: var(--text-body);
+    }
+    .msg-wrap.user .msg-bubble {
+      background: var(--accent-grad);
+      border-top-right-radius: 4px;
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .ref-badge {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--ref-bg);
+      border-left: 3px solid var(--ref-border);
+      border-radius: 4px 8px 8px 4px;
+      font-size: 0.77rem;
+      color: var(--ref-text);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .not-found-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Floating Chat Input Bar */
+    .chat-input-bar {
+      padding: 10px 18px 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .input-pill-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 6px 8px 6px 16px;
+      transition: all 0.2s ease;
+    }
+    .input-pill-wrapper:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(138, 111, 232, 0.15);
+      background: var(--bg-card);
+    }
+    .input-pill-wrapper input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+      color: var(--text-title);
+      font-family: inherit;
+    }
+    .input-pill-wrapper input::placeholder { color: var(--text-muted); }
+
+    .btn-mic-inline {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-mic-inline svg {
+      width: 17px;
+      height: 17px;
+    }
+    .btn-mic-inline:hover { color: var(--accent-light); border-color: var(--accent); }
+    .btn-mic-inline.recording {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+      animation: pulseMic 0.9s infinite;
+    }
+
+    .btn-send-inline {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transition: all 0.2s ease;
+    }
+    .btn-send-inline svg {
+      width: 15px;
+      height: 15px;
+    }
+    .btn-send-inline:hover { transform: scale(1.06); }
+    .btn-send-inline:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .thinking-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      border-top-left-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .dot-bounce { display: flex; gap: 3px; }
+    .dot-bounce span {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent-light);
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+    .dot-bounce span:nth-child(1){ animation-delay:-0.32s; }
+    .dot-bounce span:nth-child(2){ animation-delay:-0.16s; }
+    @keyframes bounce { 0%,80%,100%{ transform:scale(0.25); opacity:0.3; } 40%{ transform:scale(1); opacity:1; } }
+
+    /* ══════════════════════════════════════════════════════════════════════════
+       FLOATING DOCK NAVBAR
+       ══════════════════════════════════════════════════════════════════════════ */
+    .floating-dock-container {
+      position: absolute;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .floating-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-dock);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--bg-dock-border);
+      border-radius: var(--radius-dock);
+      padding: 7px 18px;
+      box-shadow: var(--shadow-dock);
+    }
+
+    .dock-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dock-tab svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+    }
+
+    .dock-tab:hover {
+      color: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    .dock-tab.active {
+      color: var(--accent-light);
+      background: rgba(138, 111, 232, 0.16);
+    }
+
+    .dock-center-trigger {
+      position: relative;
+      top: -15px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      border: 3px solid var(--bg-base);
+      box-shadow: 0 10px 24px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dock-center-trigger:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 14px 30px var(--accent-glow);
+    }
+
+    .dock-center-trigger.active {
+      box-shadow: 0 0 0 4px rgba(138, 111, 232, 0.35), 0 12px 28px var(--accent-glow);
+    }
+
+    .dock-center-trigger svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .tts-wave-strip {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 14px;
+      margin-top: 4px;
+    }
+    .tts-wave-strip.active { display: flex; }
+    .tts-wave-bar {
+      width: 3px;
+      background: var(--accent-light);
+      border-radius: 2px;
+      animation: wave 0.8s infinite ease-in-out;
+    }
+    .tts-wave-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
+    .tts-wave-bar:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+    .tts-wave-bar:nth-child(3) { height: 16px; animation-delay: 0.2s; }
+    .tts-wave-bar:nth-child(4) { height: 8px; animation-delay: 0.3s; }
+    .tts-wave-bar:nth-child(5) { height: 14px; animation-delay: 0.4s; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<main class="app-viewport">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand-logo-badge">E</div>
+      <div class="brand-meta">
+        <h1>Enso Group</h1>
+        <p><span class="status-dot"></span> HR Policy Assistant · 79 pp</p>
+      </div>
+    </div>
+    <div class="header-ctrls">
+      <button id="theme-btn" class="btn-header" title="Toggle Dark/Light Mode">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="reset-btn" class="btn-header" title="Reset Conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Views wrapper -->
+  <div class="view-container">
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         VIEW 1: VOICE ASSISTANT (Spacious Center 3D Neural Sphere)
+         ══════════════════════════════════════════════════════════════════ -->
+    <section id="view-voice" class="mode-view active">
+      <div class="voice-hero">
+        <h2>Talk to AI Assistant</h2>
+        <p>Grounded strictly in Enso Group HR Policy</p>
+      </div>
+
+      <!-- Center Big Neural Sphere -->
+      <div id="sphere-stage" class="sphere-stage">
+        <div class="sphere-ambient-ring"></div>
+        <canvas id="voice-sphere-canvas" width="440" height="440" title="Tap orb to talk"></canvas>
+      </div>
+
+      <!-- Live audio equalizer wave -->
+      <div id="voice-wave" class="tts-wave-strip">
+        <div class="tts-wave-bar"></div>
+        <div class="tts-wave-bar"></div>
+        <div class="tts-wave-bar"></div>
+        <div class="tts-wave-bar"></div>
+        <div class="tts-wave-bar"></div>
+      </div>
+
+      <!-- Live Response / Transcript Card -->
+      <div class="voice-response-card" id="voice-response-card">
+        <div class="voice-card-header">
+          <span id="voice-card-title">Assistant Ready</span>
+          <span id="voice-card-badge" style="color:var(--text-muted); font-size:0.68rem;">Neural TTS</span>
+        </div>
+        <div class="voice-card-content" id="voice-card-text">
+          Tap the button below or the sphere to ask any HR policy question by voice.
+        </div>
+      </div>
+
+      <!-- Action controls -->
+      <div class="voice-controls">
+        <button id="voice-main-btn" class="btn-start-talking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span id="voice-btn-label">Start Talking</span>
+        </button>
+        <span id="voice-status-note" class="voice-status-label">Voice and text synchronized</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         VIEW 2: CHAT ASSISTANT (Spacious Messaging + Topics)
+         ══════════════════════════════════════════════════════════════════ -->
+    <section id="view-chat" class="mode-view">
+      <!-- Quick Topics Carousel -->
+      <div class="topics-section">
+        <div class="topics-header">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Assignment Policy Topics
+        </div>
+        <div class="topics-row">
+          <button class="topic-pill" data-q="How many days of Privilege Leave (PL) does a permanent employee get per year?"><span class="pill-badge">Q1</span> Privilege Leave</button>
+          <button class="topic-pill" data-q="What is the probation period for employees up to Senior Manager?"><span class="pill-badge">Q2</span> Probation Period</button>
+          <button class="topic-pill" data-q="What is the company's health-insurance premium amount?"><span class="pill-badge">Q3</span> Insurance Premium</button>
+          <button class="topic-pill" data-q="What is the current GST rate in India?"><span class="pill-badge">Q4</span> GST Rate</button>
+          <button class="topic-pill" data-q="How many days of maternity leave are given?"><span class="pill-badge">Q5</span> Maternity Leave</button>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="chat-stream" class="chat-stream">
+        <div class="msg-wrap bot">
+          <div class="msg-avatar">AI</div>
+          <div class="msg-bubble">
+            Hello! I am your <strong>Enso Group HR Policy Assistant</strong>.<br>
+            I provide grounded answers strictly from the official 79-page manual with exact policy citations.
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Input Bar -->
+      <div class="chat-input-bar">
+        <div class="input-pill-wrapper">
+          <input id="chat-input" type="text" placeholder="Ask an HR policy question..." autocomplete="off">
+          <button id="chat-mic-btn" class="btn-mic-inline" title="Speak question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <button id="chat-send-btn" class="btn-send-inline" title="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       FLOATING DOCK NAVBAR
+       ══════════════════════════════════════════════════════════════════════ -->
+  <nav class="floating-dock-container">
+    <div class="floating-dock">
+      <!-- Left: Chat Mode Tab -->
+      <button id="tab-chat" class="dock-tab" title="Chat Mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+
+      <!-- Center: Elevated Voice Orb Trigger -->
+      <button id="tab-voice" class="dock-center-trigger active" title="Voice Mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+
+      <!-- Right: Voice Audio Toggle -->
+      <button id="tab-mute" class="dock-tab" title="Toggle Audio Output">
+        <svg id="mute-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span id="mute-label">Audio: ON</span>
+      </button>
+    </div>
+  </nav>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// 1. AMBIENT PARTICLES BACKGROUND
+// ═══════════════════════════════════════════════════════════════════════════
+(function initAmbientBackground() {
+  const c = document.getElementById('bg-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 45; i++) {
+    particles.push({
+      x: Math.random() * 3000,
+      y: Math.random() * 3000,
+      r: Math.random() * 1.4 + 0.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      o: Math.random() * 0.35 + 0.1
+    });
+  }
+
+  function loop() {
+    requestAnimationFrame(loop);
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? `rgba(138,111,232,${p.o})` : `rgba(138,111,232,${p.o * 0.4})`;
+      ctx.fill();
+    }
+  }
+  loop();
+})();
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 2. 3D HOLOGRAPHIC NEURAL SPHERE (THREE.JS)
+// ═══════════════════════════════════════════════════════════════════════════
+let isSphereSpeaking = false;
+let isSphereListening = false;
+
+(function initBigNeuralSphere() {
+  const canvas = document.getElementById('voice-sphere-canvas');
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.z = 2.8;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(220, 220);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Outer Icosahedron Wireframe
+  const geo = new THREE.IcosahedronGeometry(1.05, 4);
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0x9d85f8,
+    wireframe: true,
+    opacity: 0.55,
+    transparent: true,
+  });
+  const wireMesh = new THREE.Mesh(geo, wireMat);
+  scene.add(wireMesh);
+
+  // Inner Glowing Core
+  const coreGeo = new THREE.SphereGeometry(0.72, 32, 32);
+  const coreMat = new THREE.MeshBasicMaterial({
+    color: 0x6e48e0,
+    opacity: 0.28,
+    transparent: true,
+  });
+  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  scene.add(coreMesh);
+
+  // Floating Quantum Particles Cloud
+  const ptCount = 220;
+  const ptGeo = new THREE.BufferGeometry();
+  const ptPos = new Float32Array(ptCount * 3);
+  for (let i = 0; i < ptCount * 3; i += 3) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi   = Math.acos(2 * Math.random() - 1);
+    const r     = 1.1 + Math.random() * 0.45;
+    ptPos[i]   = r * Math.sin(phi) * Math.cos(theta);
+    ptPos[i+1] = r * Math.sin(phi) * Math.sin(theta);
+    ptPos[i+2] = r * Math.cos(phi);
+  }
+  ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+  const ptMat = new THREE.PointsMaterial({
+    color: 0xd8ccff,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.75
+  });
+  const ptCloud = new THREE.Points(ptGeo, ptMat);
+  scene.add(ptCloud);
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    if (isSphereSpeaking) {
+      wireMesh.rotation.y = t * 1.6;
+      wireMesh.rotation.x = Math.sin(t * 0.8) * 0.4;
+      ptCloud.rotation.y  = -t * 0.8;
+      const pulse = 1.0 + Math.sin(t * 8) * 0.08;
+      wireMesh.scale.set(pulse, pulse, pulse);
+      wireMat.color.setHex(0xb07ef8);
+      wireMat.opacity = 0.8;
+    } else if (isSphereListening) {
+      wireMesh.rotation.y = t * 2.2;
+      wireMesh.rotation.x = Math.cos(t * 1.2) * 0.5;
+      const pulse = 1.0 + Math.sin(t * 12) * 0.05;
+      wireMesh.scale.set(pulse, pulse, pulse);
+      wireMat.color.setHex(0xf87171);
+      wireMat.opacity = 0.85;
+    } else {
+      wireMesh.rotation.y = t * 0.35;
+      wireMesh.rotation.x = Math.sin(t * 0.25) * 0.15;
+      ptCloud.rotation.y  = -t * 0.15;
+      wireMesh.scale.set(1, 1, 1);
+      wireMat.color.setHex(0x9d85f8);
+      wireMat.opacity = 0.5;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// ═══════════════════════════════════════════════════════════════════════════
+// 3. APPLICATION STATE & RESILIENT NETWORKING
+// ═══════════════════════════════════════════════════════════════════════════
+const hostName = location.hostname || '127.0.0.1';
+const API = (location.port === '8000')
+  ? location.origin
+  : `${location.protocol === 'file:' ? 'http:' : location.protocol}//${hostName}:8000`;
+
+async function fetchWithFallback(endpoint, options = {}) {
+  const candidates = [
+    `${API}${endpoint}`,
+    `http://127.0.0.1:8000${endpoint}`,
+    `http://localhost:8000${endpoint}`
+  ];
+  const uniqueUrls = [...new Set(candidates)];
+  let lastErr = null;
+  for (const u of uniqueUrls) {
+    try {
+      const res = await fetch(u, options);
+      if (res) return res;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('Network request failed');
+}
+
+// DOM Elements
+const viewVoice        = document.getElementById('view-voice');
+const viewChat         = document.getElementById('view-chat');
+const tabChat          = document.getElementById('tab-chat');
+const tabVoice         = document.getElementById('tab-voice');
+const tabMute          = document.getElementById('tab-mute');
+const muteLabel        = document.getElementById('mute-label');
+const themeBtn         = document.getElementById('theme-btn');
+const themeIcon        = document.getElementById('theme-icon');
+const resetBtn         = document.getElementById('reset-btn');
+
+const sphereStage      = document.getElementById('sphere-stage');
+const voiceWave        = document.getElementById('voice-wave');
+const voiceCardText    = document.getElementById('voice-card-text');
+const voiceCardTitle   = document.getElementById('voice-card-title');
+const voiceMainBtn     = document.getElementById('voice-main-btn');
+const voiceBtnLabel    = document.getElementById('voice-btn-label');
+const voiceStatusNote  = document.getElementById('voice-status-note');
+
+const chatStream       = document.getElementById('chat-stream');
+const chatInput        = document.getElementById('chat-input');
+const chatSendBtn      = document.getElementById('chat-send-btn');
+const chatMicBtn       = document.getElementById('chat-mic-btn');
+
+let currentMode  = 'voice';
+let audioEnabled = true;
+let currentAudio = null;
+let isDarkTheme  = true;
+
+// ── Mode Switching ────────────────────────────────────────────────────────
+function setMode(mode) {
+  currentMode = mode;
+  if (mode === 'chat') {
+    viewVoice.classList.remove('active');
+    viewChat.classList.add('active');
+    tabChat.classList.add('active');
+    tabVoice.classList.remove('active');
+  } else {
+    viewChat.classList.remove('active');
+    viewVoice.classList.add('active');
+    tabVoice.classList.add('active');
+    tabChat.classList.remove('active');
+  }
+}
+
+tabChat.addEventListener('click', () => setMode('chat'));
+tabVoice.addEventListener('click', () => setMode('voice'));
+
+// ── Audio Toggle ──────────────────────────────────────────────────────────
+tabMute.addEventListener('click', () => {
+  audioEnabled = !audioEnabled;
+  muteLabel.textContent = audioEnabled ? 'Audio: ON' : 'Audio: OFF';
+  tabMute.style.opacity = audioEnabled ? '1' : '0.6';
+  if (!audioEnabled) stopAudio();
+});
+
+// ── Theme Toggle (Clean SVG) ──────────────────────────────────────────────
+themeBtn.addEventListener('click', () => {
+  isDarkTheme = !isDarkTheme;
+  document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
+  if (isDarkTheme) {
+    themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  } else {
+    themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  }
+});
+
+// ── Audio Stop & Fallback ─────────────────────────────────────────────────
+function stopAudio() {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); }
+  isSphereSpeaking = false;
+  sphereStage.classList.remove('speaking');
+  voiceWave.classList.remove('active');
+}
+
+function speakBrowserFallback(text) {
+  if (!('speechSynthesis' in window) || !audioEnabled) return;
+  const clean = text.replace(/[*#_`]/g, '').replace(/Reference:[\s\S]*/i, '').trim() || text;
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'en-IN';
+  isSphereSpeaking = true;
+  sphereStage.classList.add('speaking');
+  voiceWave.classList.add('active');
+  utter.onend = () => stopAudio();
+  utter.onerror = () => stopAudio();
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+}
+
+async function playTTS(text) {
+  stopAudio();
+  if (!audioEnabled) return;
+
+  try {
+    const res = await fetchWithFallback('/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    });
+    if (!res.ok) throw new Error('Backend TTS error');
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    currentAudio = new Audio(url);
+
+    isSphereSpeaking = true;
+    sphereStage.classList.add('speaking');
+    voiceWave.classList.add('active');
+
+    currentAudio.onended = () => { stopAudio(); URL.revokeObjectURL(url); };
+    currentAudio.onerror = () => { stopAudio(); speakBrowserFallback(text); };
+    currentAudio.play();
+  } catch {
+    speakBrowserFallback(text);
+  }
+}
+
+// ── Render Response formatting ────────────────────────────────────────────
+function formatAnswerHtml(raw) {
+  if (raw.trim() === 'Not found') {
+    return `<div class="not-found-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Not found
+    </div>`;
+  }
+  let html = raw.replace(/\n/g, '<br>');
+  if (html.includes('Reference:')) {
+    const [before, after] = html.split('Reference:');
+    html = before.trim() + `<div class="ref-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span><strong>Reference:</strong> ${after.trim()}</span>
+    </div>`;
+  }
+  return html;
+}
+
+// ── Append to Chat Stream (NO REPLAY BUTTON) ───────────────────────────────
+function appendUserMsg(text) {
+  const d = document.createElement('div');
+  d.className = 'msg-wrap user';
+  d.innerHTML = `<div class="msg-avatar">YOU</div><div class="msg-bubble">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+  chatStream.appendChild(d);
+  chatStream.scrollTop = chatStream.scrollHeight;
+}
+
+function appendBotMsg(raw) {
+  const d = document.createElement('div');
+  d.className = 'msg-wrap bot';
+
+  const bbl = document.createElement('div');
+  bbl.className = 'msg-bubble';
+  bbl.innerHTML = formatAnswerHtml(raw);
+
+  d.innerHTML = '<div class="msg-avatar">AI</div>';
+  d.appendChild(bbl);
+  chatStream.appendChild(d);
+  chatStream.scrollTop = chatStream.scrollHeight;
+}
+
+function showThinking() {
+  const d = document.createElement('div');
+  d.id = 'thinking-indicator';
+  d.className = 'msg-wrap bot';
+  d.innerHTML = `<div class="msg-avatar">AI</div>
+    <div class="thinking-card">
+      <div class="dot-bounce"><span></span><span></span><span></span></div>
+      <span>Consulting HR Manual...</span>
+    </div>`;
+  chatStream.appendChild(d);
+  chatStream.scrollTop = chatStream.scrollHeight;
+}
+
+function hideThinking() {
+  document.getElementById('thinking-indicator')?.remove();
+}
+
+// ── Unified Question Handler ──────────────────────────────────────────────
+async function askQuestion(query, fromVoice = false) {
+  query = (query || '').trim();
+  if (!query) return;
+
+  stopAudio();
+  appendUserMsg(query);
+  chatInput.value = '';
+  chatSendBtn.disabled = true;
+
+  if (fromVoice) {
+    voiceCardTitle.textContent = 'Searching Manual...';
+    voiceCardText.textContent = `"${query}"`;
+  }
+  showThinking();
+
+  try {
+    const res = await fetchWithFallback('/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: query })
+    });
+    hideThinking();
+
+    if (!res.ok) {
+      const err = `Server error: ${res.statusText}`;
+      appendBotMsg(err);
+      if (fromVoice) voiceCardText.textContent = err;
+      return;
+    }
+
+    const { answer } = await res.json();
+    appendBotMsg(answer);
+
+    // Update Voice View Card
+    voiceCardTitle.textContent = answer.trim() === 'Not found' ? 'Not found' : 'Policy Answer';
+    voiceCardText.innerHTML = formatAnswerHtml(answer);
+
+    // Trigger voice audio output
+    playTTS(answer);
+  } catch {
+    hideThinking();
+    const err = 'Unable to connect to server. Ensure FastAPI is running on port 8000.';
+    appendBotMsg(err);
+    if (fromVoice) voiceCardText.textContent = err;
+  } finally {
+    chatSendBtn.disabled = false;
+    chatInput.focus();
+  }
+}
+
+// ── Speech-to-Text Setup with Graceful Network Handling ────────────────────
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let isListening = false;
+
+if (SpeechRec) {
+  recognition = new SpeechRec();
+  recognition.lang = 'en-IN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    isListening = true;
+    isSphereListening = true;
+    voiceMainBtn.classList.add('listening');
+    chatMicBtn.classList.add('recording');
+    voiceBtnLabel.textContent = 'Listening… Speak Now';
+    voiceStatusNote.textContent = 'Listening to your HR question...';
+  };
+
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    voiceStatusNote.textContent = `Heard: "${transcript}"`;
+    askQuestion(transcript, currentMode === 'voice');
+  };
+
+  recognition.onerror = (e) => {
+    if (e.error === 'network') {
+      voiceStatusNote.textContent = 'Speech notice: Browser blocked cloud speech service. Type question or check permissions.';
+    } else {
+      voiceStatusNote.textContent = `Speech notice: ${e.error}`;
+    }
+    setTimeout(() => { voiceStatusNote.textContent = 'Voice and text synchronized'; }, 4000);
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    isSphereListening = false;
+    voiceMainBtn.classList.remove('listening');
+    chatMicBtn.classList.remove('recording');
+    voiceBtnLabel.textContent = 'Start Talking';
+  };
+
+  function toggleSpeech() {
+    if (isListening) {
+      recognition.stop();
+    } else {
+      stopAudio();
+      try {
+        recognition.start();
+      } catch (err) {
+        voiceStatusNote.textContent = 'Mic busy, please tap again.';
+      }
+    }
+  }
+
+  voiceMainBtn.addEventListener('click', toggleSpeech);
+  chatMicBtn.addEventListener('click', toggleSpeech);
+  document.getElementById('voice-sphere-canvas').addEventListener('click', toggleSpeech);
+} else {
+  voiceBtnLabel.textContent = 'Speech not supported';
+  chatMicBtn.style.opacity = '0.35';
+  voiceStatusNote.textContent = 'Voice input requires Chrome, Edge, or Safari';
+}
+
+// ── Chat Input Events ─────────────────────────────────────────────────────
+chatSendBtn.addEventListener('click', () => askQuestion(chatInput.value, false));
+chatInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    askQuestion(chatInput.value, false);
+  }
+});
+
+// ── Quick Topics Pills ────────────────────────────────────────────────────
+document.querySelectorAll('.topic-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.dataset.q;
+    askQuestion(q, false);
+    setMode('chat');
+  });
+});
+
+// ── Reset Conversation ────────────────────────────────────────────────────
+resetBtn.addEventListener('click', async () => {
+  stopAudio();
+  try { await fetchWithFallback('/reset', { method: 'POST' }); } catch {}
+  chatStream.innerHTML = `<div class="msg-wrap bot">
+    <div class="msg-avatar">AI</div>
+    <div class="msg-bubble">Conversation cleared. What HR policy would you like to check?</div>
+  </div>`;
+  voiceCardTitle.textContent = 'Assistant Ready';
+  voiceCardText.textContent = 'Tap the button below or the sphere to ask any HR policy question by voice.';
+  voiceStatusNote.textContent = 'Conversation reset successfully.';
+});
+
+</script>
+</body>
+</html>

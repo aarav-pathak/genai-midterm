@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+db/
+scratch/
+*.mp3
+.DS_Store
+
