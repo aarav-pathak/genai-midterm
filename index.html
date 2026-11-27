@@ -2,187 +2,245 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-  <title>Enso Group — HR Policy Voice & Chat Assistant</title>
-  <meta name="description" content="Official Enso Group HR Policy RAG Assistant. Grounded policy answers with 3D neural voice intelligence.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Enso Group — HR Policy Assistant</title>
+  <meta name="description" content="Offline HR Policy Assistant grounded strictly in the 79-page Enso Group manual.">
   <style>
-    /* ══════════════════════════════════════════════════════════════════════════
-       TAILORED MINIMALIST DESIGN SYSTEM (NO EMOJIS, AIRY SPACING)
-       ══════════════════════════════════════════════════════════════════════════ */
     :root {
-      --font-display:   'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body:      'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+      --font-display: 'New York', 'Iowan Old Style', Georgia, serif;
+      --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Dark Theme */
-      --bg-base:        #08070e;
-      --bg-surface:     rgba(18, 15, 28, 0.82);
-      --bg-card:        rgba(26, 22, 42, 0.72);
-      --bg-card-hover:  rgba(38, 32, 60, 0.85);
-      --bg-dock:        rgba(20, 17, 32, 0.92);
-      --bg-dock-border: rgba(162, 139, 249, 0.18);
-      --bg-input:       rgba(255, 255, 255, 0.05);
+      /* Warm Graphite Frosted Glass (Dark) */
+      --bg-base: #0c0d10;
+      --backdrop-light:
+        radial-gradient(ellipse 70% 55% at 15% 12%, rgba(235, 222, 200, 0.11), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 86% 85%, rgba(145, 168, 190, 0.08), transparent 64%),
+        radial-gradient(ellipse 45% 40% at 52% 48%, rgba(219, 161, 89, 0.05), transparent 70%),
+        linear-gradient(155deg, #16171c 0%, #0b0c0f 100%);
 
-      --border-subtle:  rgba(255, 255, 255, 0.08);
-      --border-glow:    rgba(138, 111, 232, 0.35);
+      --glass-shell: rgba(23, 24, 29, 0.58);
+      --glass-sidebar: rgba(15, 16, 20, 0.56);
+      --glass-card: rgba(34, 35, 42, 0.52);
+      --glass-raised: rgba(48, 50, 59, 0.64);
+      --glass-hover: rgba(58, 60, 70, 0.72);
 
-      --accent:         #8a6fe8;
-      --accent-light:   #b69eff;
-      --accent-glow:    rgba(138, 111, 232, 0.4);
-      --accent-grad:    linear-gradient(135deg, #7c5fe0 0%, #b07ef8 100%);
-      --orb-glow:       radial-gradient(circle, rgba(162,139,249,0.35) 0%, rgba(124,95,224,0.12) 50%, transparent 75%);
+      --glass-border: rgba(240, 238, 233, 0.11);
+      --glass-border-strong: rgba(240, 238, 233, 0.19);
+      --glass-highlight: rgba(255, 255, 255, 0.12);
+      --glass-shadow-shell:
+        0 28px 72px rgba(0, 0, 0, 0.58),
+        0 2px 12px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-card:
+        0 8px 24px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
-      --text-title:     #f5f3ff;
-      --text-body:      #cfc8e6;
-      --text-muted:     #847c9e;
+      --text-primary: #f0eee9;
+      --text-secondary: #a7a49c;
+      --text-muted: #76736c;
 
-      --ref-bg:         rgba(138, 111, 232, 0.12);
-      --ref-border:     #8a6fe8;
-      --ref-text:       #d8ccff;
+      --accent: #dba159;
+      --accent-soft: rgba(219, 161, 89, 0.11);
+      --accent-border: rgba(219, 161, 89, 0.34);
 
-      --danger-bg:      rgba(239, 68, 68, 0.12);
-      --danger-border:  rgba(239, 68, 68, 0.35);
-      --danger-text:    #f87171;
+      --btn-primary-bg: #f0eee9;
+      --btn-primary-fg: #121316;
+      --btn-primary-hover: #ffffff;
 
-      --radius-app:     32px;
-      --radius-card:    20px;
-      --radius-dock:    34px;
-      --radius-pill:    9999px;
-
-      --shadow-dock:    0 20px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(162, 139, 249, 0.16);
-      --shadow-card:    0 12px 36px rgba(0, 0, 0, 0.35);
+      --positive: #4cc38a;
+      --danger: #e5484d;
+      --danger-soft: rgba(229, 72, 77, 0.11);
+      --danger-border: rgba(229, 72, 77, 0.34);
+      --danger-text: #f28488;
     }
 
     [data-theme="light"] {
-      --bg-base:        #f3eefb;
-      --bg-surface:     rgba(255, 255, 255, 0.9);
-      --bg-card:        rgba(255, 255, 255, 0.92);
-      --bg-card-hover:  #ffffff;
-      --bg-dock:        rgba(255, 255, 255, 0.94);
-      --bg-dock-border: rgba(138, 111, 232, 0.25);
-      --bg-input:       rgba(240, 235, 255, 0.7);
+      /* Warm Alabaster Frosted Glass (Light) */
+      --bg-base: #e7e2d8;
+      --backdrop-light:
+        radial-gradient(ellipse 75% 60% at 14% 10%, rgba(255, 255, 255, 0.96), transparent 58%),
+        radial-gradient(ellipse 65% 55% at 86% 86%, rgba(190, 174, 148, 0.36), transparent 64%),
+        radial-gradient(ellipse 45% 40% at 52% 46%, rgba(159, 97, 24, 0.06), transparent 68%),
+        linear-gradient(155deg, #f1eee7 0%, #dcd6ca 100%);
 
-      --border-subtle:  rgba(138, 111, 232, 0.15);
-      --border-glow:    rgba(138, 111, 232, 0.4);
+      --glass-shell: rgba(255, 255, 255, 0.54);
+      --glass-sidebar: rgba(248, 246, 240, 0.50);
+      --glass-card: rgba(255, 255, 255, 0.64);
+      --glass-raised: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.94);
 
-      --text-title:     #17122b;
-      --text-body:      #473f61;
-      --text-muted:     #7d7596;
+      --glass-border: rgba(25, 24, 22, 0.09);
+      --glass-border-strong: rgba(25, 24, 22, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.92);
+      --glass-shadow-shell:
+        0 24px 64px rgba(36, 32, 24, 0.12),
+        0 2px 8px rgba(36, 32, 24, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-card:
+        0 4px 16px rgba(36, 32, 24, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
-      --ref-bg:         rgba(138, 111, 232, 0.08);
-      --ref-text:       #5d44b8;
+      --text-primary: #191816;
+      --text-secondary: #57544d;
+      --text-muted: #76726a;
 
-      --shadow-dock:    0 16px 40px rgba(110, 80, 180, 0.16), 0 0 0 1px rgba(138, 111, 232, 0.2);
-      --shadow-card:    0 8px 24px rgba(110, 80, 180, 0.08);
+      --accent: #9f6118;
+      --accent-soft: rgba(159, 97, 24, 0.08);
+      --accent-border: rgba(159, 97, 24, 0.28);
+
+      --btn-primary-bg: #191816;
+      --btn-primary-fg: #faf8f4;
+      --btn-primary-hover: #2c2a26;
+
+      --positive: #16a34a;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --danger-border: rgba(220, 38, 38, 0.26);
+      --danger-text: #b91c1c;
     }
 
-    /* ══════════════════════════════════════════════════════════════════════════
-       BASE RESET
-       ══════════════════════════════════════════════════════════════════════════ */
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: var(--font-body);
-      background: var(--bg-base);
-      color: var(--text-body);
-      height: 100vh;
-      height: 100dvh;
-      width: 100vw;
-      overflow: hidden;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image: var(--backdrop-light);
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 24px;
       position: relative;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    #bg-canvas {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    /* Subtle frosted backdrop refraction shapes (pure tonal glass planes, no neon) */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* ══════════════════════════════════════════════════════════════════════════
-       SPACIOUS APP VIEWPORT CONTAINER
-       ══════════════════════════════════════════════════════════════════════════ */
-    .app-viewport {
+    body::before {
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(219, 161, 89, 0.14) 0%, transparent 70%);
+      filter: blur(48px);
+    }
+
+    body::after {
+      width: 560px;
+      height: 560px;
+      right: -120px;
+      bottom: -140px;
+      background: radial-gradient(circle, rgba(160, 180, 200, 0.12) 0%, transparent 70%);
+      filter: blur(56px);
+    }
+
+    [data-theme="light"] body::before {
+      background: radial-gradient(circle, rgba(219, 161, 89, 0.22) 0%, transparent 70%);
+    }
+
+    [data-theme="light"] body::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ── Desktop Frosted Glass Shell ───────────────────────────────────────── */
+    .app-shell {
       position: relative;
-      z-index: 10;
-      width: 94%;
-      max-width: 660px;
-      height: 94vh;
-      max-height: 880px;
+      z-index: 1;
+      width: min(1080px, 100%);
+      height: min(760px, calc(100vh - 48px));
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      background: var(--glass-shell);
+      backdrop-filter: blur(44px) saturate(150%);
+      -webkit-backdrop-filter: blur(44px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow-shell);
+      overflow: hidden;
+    }
+
+    /* ── Frosted Sidebar ───────────────────────────────────────────────────── */
+    .sidebar {
       display: flex;
       flex-direction: column;
-      background: var(--bg-surface);
-      backdrop-filter: blur(48px) saturate(160%);
-      -webkit-backdrop-filter: blur(48px) saturate(160%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-app);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-glow);
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @media (max-width: 680px) {
-      .app-viewport {
-        width: 100%;
-        max-width: 100%;
-        height: 100dvh;
-        max-height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
-    }
-
-    /* ══════════════════════════════════════════════════════════════════════════
-       HEADER
-       ══════════════════════════════════════════════════════════════════════════ */
-    .app-header {
-      padding: 18px 24px 16px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(18, 15, 30, 0.35);
-      backdrop-filter: blur(20px);
-      flex-shrink: 0;
-      z-index: 20;
+      padding: 20px 16px;
+      background: var(--glass-sidebar);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-right: 1px solid var(--glass-border);
+      overflow-y: auto;
+      z-index: 30;
     }
 
-    .brand-group {
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 4px 8px;
     }
 
-    .brand-logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--accent-grad);
+    .brand-mark {
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 4px 14px var(--accent-glow);
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
-    .brand-meta h1 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-title);
+    .brand-title {
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 600;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      color: var(--text-primary);
     }
 
-    .brand-meta p {
-      font-size: 0.72rem;
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -193,909 +251,1315 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #22d3a4;
-      box-shadow: 0 0 8px rgba(34, 211, 164, 0.7);
+      background: var(--positive);
+      flex-shrink: 0;
     }
 
-    .header-ctrls {
+    .nav-section-label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-row {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
     }
 
-    .btn-header {
+    .nav-row svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-row:hover {
+      background: var(--glass-card);
+      color: var(--text-primary);
+    }
+
+    .nav-row:hover svg {
+      color: var(--text-secondary);
+    }
+
+    .nav-row:active {
+      transform: scale(0.98);
+    }
+
+    .nav-row.active {
+      background: var(--glass-raised);
+      border-color: var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .nav-row.active svg {
+      color: var(--accent);
+    }
+
+    .nav-row-label {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-row-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* ── Main Workspace ────────────────────────────────────────────────────── */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+
+    .workspace-header {
+      height: 60px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
       width: 36px;
       height: 36px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      display: flex;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      color: var(--text-secondary);
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .btn-header svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
+    .menu-toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
     }
 
-    .btn-header:hover {
-      background: var(--bg-card-hover);
-      color: var(--accent-light);
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .workspace-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
-    /* ══════════════════════════════════════════════════════════════════════════
-       VIEWS
-       ══════════════════════════════════════════════════════════════════════════ */
-    .view-container {
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .runtime-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      white-space: nowrap;
+    }
+
+    .mode-switch {
+      display: none;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      gap: 2px;
+    }
+
+    .mode-switch button {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--glass-raised);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .view-stack {
       flex: 1;
       position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      min-height: 0;
     }
 
-    .mode-view {
+    .view-pane {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.98);
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(4px);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
     }
 
-    .mode-view.active {
+    .view-pane.active {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
+      transform: translateY(0);
     }
 
-    /* ══════════════════════════════════════════════════════════════════════════
-       SPACIOUS VOICE VIEW
-       ══════════════════════════════════════════════════════════════════════════ */
+    /* ── Voice Lookup View ─────────────────────────────────────────────────── */
     #view-voice {
       align-items: center;
-      justify-content: flex-start;
-      gap: 16px;
-      padding: 24px 28px calc(105px + env(safe-area-inset-bottom, 16px));
-      text-align: center;
+      justify-content: center;
+      padding: 32px 24px;
+      gap: 24px;
       overflow-y: auto;
     }
 
-    .voice-hero {
-      margin-top: 4px;
+    .voice-header {
+      text-align: center;
+      max-width: 480px;
     }
 
-    .voice-hero h2 {
+    .voice-header h1 {
       font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-title);
+      font-size: 32px;
+      line-height: 36px;
+      font-weight: 500;
       letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .voice-hero p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .voice-header p {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
     }
 
-    .sphere-stage {
+    /* Frosted Glass Acoustic Desk Dial */
+    .voice-console {
       position: relative;
-      width: 240px;
-      height: 240px;
-      margin: 8px 0;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: var(--glass-card);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow-card);
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease), transform 160ms var(--ease);
       flex-shrink: 0;
     }
 
-    .sphere-ambient-ring {
+    .dial-ticks {
       position: absolute;
-      width: 230px;
-      height: 230px;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      color: var(--text-muted);
+      opacity: 0.45;
+      pointer-events: none;
+      transition: color 180ms var(--ease), opacity 180ms var(--ease);
+    }
+
+    .dial-core {
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      background: var(--orb-glow);
-      filter: blur(30px);
-      z-index: 1;
-      transition: transform 0.4s ease, opacity 0.4s ease;
+      background: var(--glass-raised);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
     }
 
-    .sphere-stage.speaking .sphere-ambient-ring {
-      transform: scale(1.25);
-      opacity: 0.95;
+    .voice-console:hover {
+      background: var(--glass-raised);
     }
 
-    #voice-sphere-canvas {
-      position: relative;
-      z-index: 2;
-      width: 220px;
-      height: 220px;
-      cursor: pointer;
-      border-radius: 50%;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    .voice-console:hover .dial-ticks {
+      opacity: 0.75;
     }
 
-    #voice-sphere-canvas:hover {
-      transform: scale(1.05);
+    .voice-console:active {
+      transform: scale(0.98);
     }
 
-    .voice-response-card {
+    .voice-console.listening {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .voice-console.listening .dial-ticks {
+      color: var(--danger-text);
+      opacity: 0.9;
+    }
+
+    .voice-console.listening .dial-core {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .voice-console.speaking {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .voice-console.speaking .dial-ticks {
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .voice-console.speaking .dial-core {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .console-icon {
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .console-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.5;
+    }
+
+    .voice-console.listening .console-icon {
+      color: var(--danger-text);
+    }
+
+    .voice-console.speaking .console-icon {
+      color: var(--accent);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 20px;
+    }
+
+    .eq-bar {
+      width: 2px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: height 120ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .voice-console.speaking .eq-bar {
+      background: var(--accent);
+      animation: eqSpeak 640ms var(--ease) infinite alternate;
+    }
+
+    .voice-console.listening .eq-bar {
+      background: var(--danger-text);
+    }
+
+    .eq-bar:nth-child(2) { height: 10px; animation-delay: 80ms; }
+    .eq-bar:nth-child(3) { height: 14px; animation-delay: 160ms; }
+    .eq-bar:nth-child(4) { height: 8px;  animation-delay: 240ms; }
+    .eq-bar:nth-child(5) { height: 16px; animation-delay: 120ms; }
+    .eq-bar:nth-child(6) { height: 10px; animation-delay: 200ms; }
+    .eq-bar:nth-child(7) { height: 6px;  animation-delay: 40ms; }
+
+    @keyframes eqSpeak {
+      from { transform: scaleY(0.45); }
+      to   { transform: scaleY(1.25); }
+    }
+
+    /* Grounded Folio Card */
+    .voice-card {
       width: 100%;
-      max-width: 480px;
-      min-height: 88px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
+      max-width: 540px;
+      background: var(--glass-card);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      box-shadow: var(--glass-shadow-card);
       padding: 16px 20px;
-      text-align: left;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--text-body);
-      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .voice-card-header {
+    .voice-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      color: var(--accent-light);
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--glass-border);
     }
 
-    .voice-card-content {
+    .voice-card-title {
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .voice-card-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .voice-card-body {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--text-secondary);
+      max-height: 160px;
       overflow-y: auto;
-      max-height: 130px;
       word-break: break-word;
     }
 
-    .voice-controls {
+    .voice-actions {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      width: 100%;
-      max-width: 360px;
-      margin-top: 4px;
-      margin-bottom: 12px;
     }
 
-    .btn-start-talking {
-      width: 100%;
-      padding: 15px 28px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-grad);
-      border: none;
-      color: #fff;
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 28px var(--accent-glow);
+    .voice-btn-row {
       display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .btn-start-talking svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .btn-start-talking:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px var(--accent-glow);
-    }
-
-    .btn-start-talking.listening {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5);
-      animation: pulseMic 1.2s infinite;
-    }
-
-    @keyframes pulseMic {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    .voice-status-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      min-height: 18px;
-    }
-
-    /* ══════════════════════════════════════════════════════════════════════════
-       SPACIOUS CHAT VIEW
-       ══════════════════════════════════════════════════════════════════════════ */
-    #view-chat {
-      padding-bottom: calc(75px + env(safe-area-inset-bottom, 12px));
-    }
-
-    .topics-section {
-      padding: 14px 22px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(18, 15, 30, 0.2);
-      flex-shrink: 0;
-    }
-
-    .topics-header {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      color: var(--accent-light);
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .topics-row {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 4px 2px 8px;
-      scrollbar-width: none;
-    }
-    .topics-row::-webkit-scrollbar { display: none; }
-
-    .topic-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-title);
-      padding: 7px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
+      gap: 8px;
       cursor: pointer;
-      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary.listening {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .kbd-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .voice-status {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      min-height: 16px;
+      text-align: center;
       display: flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 8px;
     }
 
-    .topic-pill .pill-badge {
-      font-size: 0.64rem;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      background: rgba(138, 111, 232, 0.22);
-      color: var(--accent-light);
-      font-weight: 700;
-    }
-
-    .topic-pill:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent);
-      color: var(--accent-light);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(138, 111, 232, 0.2);
+    /* ── Policy Chat View ──────────────────────────────────────────────────── */
+    #view-chat {
+      min-height: 0;
     }
 
     .chat-stream {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 22px 14px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 16px;
       scroll-behavior: smooth;
     }
-    .chat-stream::-webkit-scrollbar { width: 4px; }
-    .chat-stream::-webkit-scrollbar-thumb { background: rgba(138, 111, 232, 0.25); border-radius: 4px; }
 
-    .msg-wrap {
+    .chat-stream::-webkit-scrollbar,
+    .voice-card-body::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-stream::-webkit-scrollbar-thumb,
+    .voice-card-body::-webkit-scrollbar-thumb {
+      background: var(--glass-border-strong);
+      border-radius: 4px;
+    }
+
+    .msg-row {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
       display: flex;
       gap: 12px;
-      max-width: 84%;
-      animation: msgPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      align-items: flex-start;
+      animation: msgEnter 200ms var(--ease);
     }
-    @keyframes msgPop {
-      from { opacity: 0; transform: translateY(8px) scale(0.97); }
-      to   { opacity: 1; transform: none; }
-    }
-    .msg-wrap.user { align-self: flex-end; flex-direction: row-reverse; }
-    .msg-wrap.bot  { align-self: flex-start; }
 
-    .msg-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      flex-shrink: 0;
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    @keyframes msgEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-card);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
-    .msg-wrap.bot .msg-avatar { background: var(--accent-grad); color: #fff; box-shadow: 0 3px 10px var(--accent-glow); }
-    .msg-wrap.user .msg-avatar { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 10px; }
+
+    .msg-row.bot .msg-badge {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
 
     .msg-bubble {
-      padding: 12px 18px;
-      border-radius: var(--radius-card);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      max-width: min(560px, 85%);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      word-break: break-word;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
-    .msg-wrap.bot .msg-bubble {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-top-left-radius: 4px;
-      color: var(--text-body);
+
+    .msg-row.bot .msg-bubble {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-card);
+      color: var(--text-primary);
     }
-    .msg-wrap.user .msg-bubble {
-      background: var(--accent-grad);
-      border-top-right-radius: 4px;
-      color: #ffffff;
-      box-shadow: 0 4px 14px var(--accent-glow);
+
+    .msg-row.user .msg-bubble {
+      background: var(--glass-raised);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow-card);
+      color: var(--text-primary);
+    }
+
+    .source-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--glass-raised);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin: 0 2px;
     }
 
     .ref-badge {
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 8px 12px;
-      background: var(--ref-bg);
-      border-left: 3px solid var(--ref-border);
-      border-radius: 4px 8px 8px 4px;
-      font-size: 0.77rem;
-      color: var(--ref-text);
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      border-left: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 18px;
       display: flex;
       align-items: flex-start;
-      gap: 7px;
+      gap: 8px;
+    }
+
+    .ref-badge svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ref-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-right: 4px;
     }
 
     .not-found-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--danger-bg);
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: var(--danger-soft);
       border: 1px solid var(--danger-border);
       color: var(--danger-text);
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
     }
 
-    /* Floating Chat Input Bar */
-    .chat-input-bar {
-      padding: 10px 18px 12px;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-subtle);
+    .not-found-badge svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
+    }
+
+    .thinking-card {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .thinking-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .thinking-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      animation: dotFade 1s infinite ease-in-out;
+    }
+
+    .thinking-dots span:nth-child(2) { animation-delay: 160ms; }
+    .thinking-dots span:nth-child(3) { animation-delay: 320ms; }
+
+    @keyframes dotFade {
+      0%, 100% { opacity: 0.25; }
+      50%      { opacity: 1; }
+    }
+
+    /* Composer Bar */
+    .composer-wrap {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-sidebar);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       flex-shrink: 0;
     }
 
-    .input-pill-wrapper {
+    .composer {
+      max-width: 680px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      padding: 6px 8px 6px 16px;
-      transition: all 0.2s ease;
+      padding: 6px 6px 6px 16px;
+      border-radius: 12px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
     }
-    .input-pill-wrapper:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(138, 111, 232, 0.15);
-      background: var(--bg-card);
+
+    .composer:focus-within {
+      border-color: var(--accent-border);
+      background: var(--glass-raised);
     }
-    .input-pill-wrapper input {
+
+    .composer input {
       flex: 1;
-      background: none;
+      min-width: 0;
+      height: 36px;
       border: none;
+      background: transparent;
       outline: none;
-      font-size: 0.9rem;
-      color: var(--text-title);
-      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-primary);
     }
-    .input-pill-wrapper input::placeholder { color: var(--text-muted); }
 
-    .btn-mic-inline {
+    .composer input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-raised);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn-mic-inline svg {
-      width: 17px;
-      height: 17px;
-    }
-    .btn-mic-inline:hover { color: var(--accent-light); border-color: var(--accent); }
-    .btn-mic-inline.recording {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #fff;
-      animation: pulseMic 0.9s infinite;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
     }
 
-    .btn-send-inline {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent-grad);
-      border: none;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px var(--accent-glow);
-      transition: all 0.2s ease;
-    }
-    .btn-send-inline svg {
-      width: 15px;
-      height: 15px;
-    }
-    .btn-send-inline:hover { transform: scale(1.06); }
-    .btn-send-inline:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-
-    .thinking-card {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      border-top-left-radius: 4px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .dot-bounce { display: flex; gap: 3px; }
-    .dot-bounce span {
-      width: 5px; height: 5px; border-radius: 50%; background: var(--accent-light);
-      animation: bounce 1.4s infinite ease-in-out both;
-    }
-    .dot-bounce span:nth-child(1){ animation-delay:-0.32s; }
-    .dot-bounce span:nth-child(2){ animation-delay:-0.16s; }
-    @keyframes bounce { 0%,80%,100%{ transform:scale(0.25); opacity:0.3; } 40%{ transform:scale(1); opacity:1; } }
-
-    /* ══════════════════════════════════════════════════════════════════════════
-       FLOATING DOCK NAVBAR
-       ══════════════════════════════════════════════════════════════════════════ */
-    .floating-dock-container {
-      position: absolute;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 50;
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
     }
 
-    .floating-dock {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-dock);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--bg-dock-border);
-      border-radius: var(--radius-dock);
-      padding: 7px 18px;
-      box-shadow: var(--shadow-dock);
+    .icon-btn:hover {
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      border-color: var(--glass-border-strong);
     }
 
-    .dock-tab {
+    .icon-btn:active {
+      transform: scale(0.98);
+    }
+
+    .icon-btn.recording {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .icon-btn.send {
+      background: var(--btn-primary-bg);
+      border-color: transparent;
+      color: var(--btn-primary-fg);
+    }
+
+    .icon-btn.send:hover {
+      background: var(--btn-primary-hover);
+      color: var(--btn-primary-fg);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .sidebar-scrim {
+      display: none;
+    }
+
+    /* ── Evaluation Workspace View ─────────────────────────────────────────── */
+    #view-eval {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .eval-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      padding: 7px 16px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-size: 0.68rem;
-      font-weight: 600;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 20px;
     }
 
-    .dock-tab svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 2.2;
-    }
-
-    .dock-tab:hover {
-      color: var(--accent-light);
-      transform: translateY(-1px);
-    }
-
-    .dock-tab.active {
-      color: var(--accent-light);
-      background: rgba(138, 111, 232, 0.16);
-    }
-
-    .dock-center-trigger {
-      position: relative;
-      top: -15px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-grad);
-      border: 3px solid var(--bg-base);
-      box-shadow: 0 10px 24px var(--accent-glow);
+    .eval-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: #fff;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .dock-center-trigger:hover {
-      transform: scale(1.1) translateY(-2px);
-      box-shadow: 0 14px 30px var(--accent-glow);
+    .eval-top h2 {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
-    .dock-center-trigger.active {
-      box-shadow: 0 0 0 4px rgba(138, 111, 232, 0.35), 0 12px 28px var(--accent-glow);
+    .eval-top p {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .dock-center-trigger svg {
-      width: 24px;
-      height: 24px;
+    .btn-compact {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13px;
     }
 
-    .tts-wave-strip {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      height: 14px;
+    .btn-compact:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .eval-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--glass-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eval-table-card {
+      border-radius: 12px;
+      background: var(--glass-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-card);
+      overflow-x: auto;
+    }
+
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .eval-table th {
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    .eval-table th.num,
+    .eval-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .eval-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      vertical-align: top;
+    }
+
+    .eval-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .eval-table tbody tr:hover {
+      background: var(--glass-raised);
+    }
+
+    .eval-q {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .eval-reason {
       margin-top: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
     }
-    .tts-wave-strip.active { display: flex; }
-    .tts-wave-bar {
-      width: 3px;
-      background: var(--accent-light);
-      border-radius: 2px;
-      animation: wave 0.8s infinite ease-in-out;
+
+    .score-good { color: var(--positive); }
+    .score-bad  { color: var(--danger-text); }
+    .score-mute { color: var(--text-muted); }
+
+    .eval-empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 20px;
     }
-    .tts-wave-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
-    .tts-wave-bar:nth-child(2) { height: 12px; animation-delay: 0.1s; }
-    .tts-wave-bar:nth-child(3) { height: 16px; animation-delay: 0.2s; }
-    .tts-wave-bar:nth-child(4) { height: 8px; animation-delay: 0.3s; }
-    .tts-wave-bar:nth-child(5) { height: 14px; animation-delay: 0.4s; }
-    @keyframes wave {
-      0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
-      50% { transform: scaleY(1); opacity: 1; }
+
+    /* ── Responsive Mobile Drawer (< 768px) ────────────────────────────────── */
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+      }
+
+      .app-shell {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 264px;
+        transform: translateX(-100%);
+        transition: transform 240ms var(--ease);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .app-shell.drawer-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .app-shell.drawer-open .sidebar-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 25;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .mode-switch {
+        display: flex;
+      }
+
+      .runtime-pill,
+      .kbd-hint {
+        display: none;
+      }
+
+      .workspace-header {
+        padding: 0 16px;
+      }
+
+      .voice-header h1 {
+        font-size: 28px;
+        line-height: 32px;
+      }
+
+      .chat-stream {
+        padding: 16px;
+      }
+
+      #view-eval {
+        padding: 16px;
+      }
+
+      .eval-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .composer-wrap {
+        padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      }
     }
   </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
+<div class="app-shell" id="app-shell">
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
 
-<main class="app-viewport">
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="brand-group">
-      <div class="brand-logo-badge">E</div>
-      <div class="brand-meta">
-        <h1>Enso Group</h1>
-        <p><span class="status-dot"></span> HR Policy Assistant · 79 pp</p>
-      </div>
-    </div>
-    <div class="header-ctrls">
-      <button id="theme-btn" class="btn-header" title="Toggle Dark/Light Mode">
-        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-      <button id="reset-btn" class="btn-header" title="Reset Conversation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Views wrapper -->
-  <div class="view-container">
-
-    <!-- ══════════════════════════════════════════════════════════════════
-         VIEW 1: VOICE ASSISTANT (Spacious Center 3D Neural Sphere)
-         ══════════════════════════════════════════════════════════════════ -->
-    <section id="view-voice" class="mode-view active">
-      <div class="voice-hero">
-        <h2>Talk to AI Assistant</h2>
-        <p>Grounded strictly in Enso Group HR Policy</p>
-      </div>
-
-      <!-- Center Big Neural Sphere -->
-      <div id="sphere-stage" class="sphere-stage">
-        <div class="sphere-ambient-ring"></div>
-        <canvas id="voice-sphere-canvas" width="440" height="440" title="Tap orb to talk"></canvas>
-      </div>
-
-      <!-- Live audio equalizer wave -->
-      <div id="voice-wave" class="tts-wave-strip">
-        <div class="tts-wave-bar"></div>
-        <div class="tts-wave-bar"></div>
-        <div class="tts-wave-bar"></div>
-        <div class="tts-wave-bar"></div>
-        <div class="tts-wave-bar"></div>
-      </div>
-
-      <!-- Live Response / Transcript Card -->
-      <div class="voice-response-card" id="voice-response-card">
-        <div class="voice-card-header">
-          <span id="voice-card-title">Assistant Ready</span>
-          <span id="voice-card-badge" style="color:var(--text-muted); font-size:0.68rem;">Neural TTS</span>
+  <!-- Frosted Glass Sidebar -->
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M12 3a9 9 0 1 1-6.36 2.64"/>
+          </svg>
         </div>
-        <div class="voice-card-content" id="voice-card-text">
-          Tap the button below or the sphere to ask any HR policy question by voice.
+        <div>
+          <div class="brand-title">Enso Group</div>
+          <div class="brand-meta"><span class="status-dot"></span>79 pp · Offline</div>
         </div>
       </div>
 
-      <!-- Action controls -->
-      <div class="voice-controls">
-        <button id="voice-main-btn" class="btn-start-talking">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-          <span id="voice-btn-label">Start Talking</span>
+      <div>
+        <div class="nav-section-label">Workspace</div>
+        <div class="nav-list">
+          <button id="nav-voice" class="nav-row active" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <span class="nav-row-label">Voice lookup</span>
+          </button>
+          <button id="nav-chat" class="nav-row" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="nav-row-label">Policy chat</span>
+          </button>
+          <button id="nav-eval" class="nav-row" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span class="nav-row-label">Evaluation</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Policy topics</div>
+        <div class="nav-list">
+          <button class="nav-row topic-pill" type="button" data-q="How many days of Privilege Leave (PL) does a permanent employee get per year?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-row-label">Privilege leave</span>
+          </button>
+          <button class="nav-row topic-pill" type="button" data-q="What is the probation period for employees up to Senior Manager?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="nav-row-label">Probation period</span>
+          </button>
+          <button class="nav-row topic-pill" type="button" data-q="What is the company's health-insurance premium amount?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="nav-row-label">Insurance premium</span>
+          </button>
+          <button class="nav-row topic-pill" type="button" data-q="What is the current GST rate in India?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <span class="nav-row-label">GST rate check</span>
+          </button>
+          <button class="nav-row topic-pill" type="button" data-q="How many days of maternity leave are given?">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="nav-row-label">Maternity leave</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="mute-btn" class="nav-row" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span class="nav-row-label">Audio output</span>
+        <span class="nav-row-meta" id="mute-label">On</span>
+      </button>
+      <button id="theme-btn" class="nav-row" type="button">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="nav-row-label">Appearance</span>
+        <span class="nav-row-meta" id="theme-label">Dark</span>
+      </button>
+      <button id="reset-btn" class="nav-row" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="nav-row-label">Reset session</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Frosted Workspace -->
+  <main class="workspace">
+    <header class="workspace-header">
+      <div class="header-left">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <span id="voice-status-note" class="voice-status-label">Voice and text synchronized</span>
+        <span class="workspace-title" id="workspace-title">Voice lookup</span>
       </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════
-         VIEW 2: CHAT ASSISTANT (Spacious Messaging + Topics)
-         ══════════════════════════════════════════════════════════════════ -->
-    <section id="view-chat" class="mode-view">
-      <!-- Quick Topics Carousel -->
-      <div class="topics-section">
-        <div class="topics-header">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Assignment Policy Topics
+      <div class="header-right">
+        <div class="mode-switch" role="tablist">
+          <button id="mobile-voice-tab" class="active" type="button">Voice</button>
+          <button id="mobile-chat-tab" type="button">Chat</button>
+          <button id="mobile-eval-tab" type="button">Eval</button>
         </div>
-        <div class="topics-row">
-          <button class="topic-pill" data-q="How many days of Privilege Leave (PL) does a permanent employee get per year?"><span class="pill-badge">Q1</span> Privilege Leave</button>
-          <button class="topic-pill" data-q="What is the probation period for employees up to Senior Manager?"><span class="pill-badge">Q2</span> Probation Period</button>
-          <button class="topic-pill" data-q="What is the company's health-insurance premium amount?"><span class="pill-badge">Q3</span> Insurance Premium</button>
-          <button class="topic-pill" data-q="What is the current GST rate in India?"><span class="pill-badge">Q4</span> GST Rate</button>
-          <button class="topic-pill" data-q="How many days of maternity leave are given?"><span class="pill-badge">Q5</span> Maternity Leave</button>
-        </div>
+        <span class="runtime-pill" id="runtime-pill">Offline · llama3:latest</span>
       </div>
+    </header>
 
-      <!-- Messages Stream -->
-      <div id="chat-stream" class="chat-stream">
-        <div class="msg-wrap bot">
-          <div class="msg-avatar">AI</div>
-          <div class="msg-bubble">
-            Hello! I am your <strong>Enso Group HR Policy Assistant</strong>.<br>
-            I provide grounded answers strictly from the official 79-page manual with exact policy citations.
+    <div class="view-stack">
+      <!-- View 1: Voice Lookup -->
+      <section id="view-voice" class="view-pane active" aria-label="Voice policy lookup">
+        <div class="voice-header">
+          <h1>Voice policy lookup</h1>
+          <p>Answers grounded strictly in the 79-page Enso Group manual</p>
+        </div>
+
+        <button id="voice-console" class="voice-console" type="button" aria-label="Toggle voice recording">
+          <svg class="dial-ticks" viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 11.4"/>
+          </svg>
+          <span class="dial-core">
+            <span class="console-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </span>
+            <span class="eq-bars" id="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+          </span>
+        </button>
+
+        <div class="voice-card" id="voice-card">
+          <div class="voice-card-head">
+            <span class="voice-card-title" id="voice-card-title">Ready</span>
+            <span class="voice-card-meta" id="voice-card-meta">HR Manual · 79 pp</span>
+          </div>
+          <div class="voice-card-body" id="voice-card-text">
+            Start listening or switch to Policy chat to verify leave, probation, and benefit rules.
           </div>
         </div>
-      </div>
 
-      <!-- Floating Input Bar -->
-      <div class="chat-input-bar">
-        <div class="input-pill-wrapper">
-          <input id="chat-input" type="text" placeholder="Ask an HR policy question..." autocomplete="off">
-          <button id="chat-mic-btn" class="btn-mic-inline" title="Speak question">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-          </button>
-          <button id="chat-send-btn" class="btn-send-inline" title="Send">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
+        <div class="voice-actions">
+          <div class="voice-btn-row">
+            <button id="voice-main-btn" class="btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span id="voice-btn-label">Start listening</span>
+            </button>
+          </div>
+          <span id="voice-status-note" class="voice-status">
+            <span>Local Whisper speech &amp; macOS voice output</span>
+            <kbd class="kbd-chip kbd-hint">Space</kbd>
+          </span>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </div>
+      <!-- View 2: Policy Chat -->
+      <section id="view-chat" class="view-pane" aria-label="Policy chat">
+        <div id="chat-stream" class="chat-stream">
+          <div class="msg-row bot">
+            <div class="msg-badge">HR</div>
+            <div class="msg-bubble">
+              Ask any question about Enso Group HR policies. Verified answers cite the exact section and page from the manual, and out-of-scope questions return "Not found".
+            </div>
+          </div>
+        </div>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       FLOATING DOCK NAVBAR
-       ══════════════════════════════════════════════════════════════════════ -->
-  <nav class="floating-dock-container">
-    <div class="floating-dock">
-      <!-- Left: Chat Mode Tab -->
-      <button id="tab-chat" class="dock-tab" title="Chat Mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Chat</span>
-      </button>
+        <div class="composer-wrap">
+          <div class="composer">
+            <input id="chat-input" type="text" placeholder="Ask an HR policy question" autocomplete="off">
+            <button id="chat-mic-btn" class="icon-btn" type="button" title="Voice input" aria-label="Voice input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <button id="chat-send-btn" class="icon-btn send" type="button" title="Send" aria-label="Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
-      <!-- Center: Elevated Voice Orb Trigger -->
-      <button id="tab-voice" class="dock-center-trigger active" title="Voice Mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-      </button>
+      <!-- View 3: RAG Evaluation -->
+      <section id="view-eval" class="view-pane" aria-label="RAG evaluation">
+        <div class="eval-container">
+          <div class="eval-top">
+            <div>
+              <h2>RAG evaluation</h2>
+              <p>Retrieval Hit Rate@5, MRR, refusal detection, and 0–1 groundedness judge</p>
+            </div>
+            <button id="run-eval-btn" class="btn-primary btn-compact" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="run-eval-label">Run evaluation</span>
+            </button>
+          </div>
 
-      <!-- Right: Voice Audio Toggle -->
-      <button id="tab-mute" class="dock-tab" title="Toggle Audio Output">
-        <svg id="mute-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span id="mute-label">Audio: ON</span>
-      </button>
+          <div class="eval-stats" id="eval-stats">
+            <div class="stat-card">
+              <span class="stat-label">Hit Rate@5</span>
+              <span class="stat-value" id="stat-hit">—</span>
+              <span class="stat-sub">Top-5 retrieval</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">MRR</span>
+              <span class="stat-value" id="stat-mrr">—</span>
+              <span class="stat-sub">First relevant rank</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Groundedness</span>
+              <span class="stat-value" id="stat-ground">—</span>
+              <span class="stat-sub">0 to 1 context score</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Correctness</span>
+              <span class="stat-value" id="stat-correct">—</span>
+              <span class="stat-sub">0 to 1 answer match</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Refusal accuracy</span>
+              <span class="stat-value" id="stat-refusal">—</span>
+              <span class="stat-sub" id="stat-refusal-sub">Out-of-scope guard</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Avg latency</span>
+              <span class="stat-value" id="stat-delay">—</span>
+              <span class="stat-sub" id="stat-cost">$0.00 offline cost</span>
+            </div>
+          </div>
+
+          <div class="eval-table-card" id="eval-table-card">
+            <div class="eval-empty" id="eval-empty">
+              Run evaluation to score the 5 Enso Group benchmark questions locally (0–1 groundedness, correctness, MRR, and refusal rate).
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </nav>
+  </main>
+</div>
 
-</main>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// ═══════════════════════════════════════════════════════════════════════════
-// 1. AMBIENT PARTICLES BACKGROUND
-// ═══════════════════════════════════════════════════════════════════════════
-(function initAmbientBackground() {
-  const c = document.getElementById('bg-canvas');
-  const ctx = c.getContext('2d');
-  let W, H, particles = [];
-
-  function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-
-  for (let i = 0; i < 45; i++) {
-    particles.push({
-      x: Math.random() * 3000,
-      y: Math.random() * 3000,
-      r: Math.random() * 1.4 + 0.4,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      o: Math.random() * 0.35 + 0.1
-    });
-  }
-
-  function loop() {
-    requestAnimationFrame(loop);
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    ctx.clearRect(0, 0, W, H);
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? `rgba(138,111,232,${p.o})` : `rgba(138,111,232,${p.o * 0.4})`;
-      ctx.fill();
-    }
-  }
-  loop();
-})();
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 2. 3D HOLOGRAPHIC NEURAL SPHERE (THREE.JS)
-// ═══════════════════════════════════════════════════════════════════════════
-let isSphereSpeaking = false;
-let isSphereListening = false;
-
-(function initBigNeuralSphere() {
-  const canvas = document.getElementById('voice-sphere-canvas');
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-  camera.position.z = 2.8;
-
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(220, 220);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  // Outer Icosahedron Wireframe
-  const geo = new THREE.IcosahedronGeometry(1.05, 4);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x9d85f8,
-    wireframe: true,
-    opacity: 0.55,
-    transparent: true,
-  });
-  const wireMesh = new THREE.Mesh(geo, wireMat);
-  scene.add(wireMesh);
-
-  // Inner Glowing Core
-  const coreGeo = new THREE.SphereGeometry(0.72, 32, 32);
-  const coreMat = new THREE.MeshBasicMaterial({
-    color: 0x6e48e0,
-    opacity: 0.28,
-    transparent: true,
-  });
-  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-  scene.add(coreMesh);
-
-  // Floating Quantum Particles Cloud
-  const ptCount = 220;
-  const ptGeo = new THREE.BufferGeometry();
-  const ptPos = new Float32Array(ptCount * 3);
-  for (let i = 0; i < ptCount * 3; i += 3) {
-    const theta = Math.random() * Math.PI * 2;
-    const phi   = Math.acos(2 * Math.random() - 1);
-    const r     = 1.1 + Math.random() * 0.45;
-    ptPos[i]   = r * Math.sin(phi) * Math.cos(theta);
-    ptPos[i+1] = r * Math.sin(phi) * Math.sin(theta);
-    ptPos[i+2] = r * Math.cos(phi);
-  }
-  ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
-  const ptMat = new THREE.PointsMaterial({
-    color: 0xd8ccff,
-    size: 0.045,
-    transparent: true,
-    opacity: 0.75
-  });
-  const ptCloud = new THREE.Points(ptGeo, ptMat);
-  scene.add(ptCloud);
-
-  const clock = new THREE.Clock();
-
-  function animate() {
-    requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-
-    if (isSphereSpeaking) {
-      wireMesh.rotation.y = t * 1.6;
-      wireMesh.rotation.x = Math.sin(t * 0.8) * 0.4;
-      ptCloud.rotation.y  = -t * 0.8;
-      const pulse = 1.0 + Math.sin(t * 8) * 0.08;
-      wireMesh.scale.set(pulse, pulse, pulse);
-      wireMat.color.setHex(0xb07ef8);
-      wireMat.opacity = 0.8;
-    } else if (isSphereListening) {
-      wireMesh.rotation.y = t * 2.2;
-      wireMesh.rotation.x = Math.cos(t * 1.2) * 0.5;
-      const pulse = 1.0 + Math.sin(t * 12) * 0.05;
-      wireMesh.scale.set(pulse, pulse, pulse);
-      wireMat.color.setHex(0xf87171);
-      wireMat.opacity = 0.85;
-    } else {
-      wireMesh.rotation.y = t * 0.35;
-      wireMesh.rotation.x = Math.sin(t * 0.25) * 0.15;
-      ptCloud.rotation.y  = -t * 0.15;
-      wireMesh.scale.set(1, 1, 1);
-      wireMat.color.setHex(0x9d85f8);
-      wireMat.opacity = 0.5;
-    }
-
-    renderer.render(scene, camera);
-  }
-  animate();
-})();
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 3. APPLICATION STATE & RESILIENT NETWORKING
-// ═══════════════════════════════════════════════════════════════════════════
 const hostName = location.hostname || '127.0.0.1';
 const API = (location.port === '8000')
   ? location.origin
   : `${location.protocol === 'file:' ? 'http:' : location.protocol}//${hostName}:8000`;
 
 async function fetchWithFallback(endpoint, options = {}) {
-  const candidates = [
+  const candidates = [...new Set([
     `${API}${endpoint}`,
     `http://127.0.0.1:8000${endpoint}`,
     `http://localhost:8000${endpoint}`
-  ];
-  const uniqueUrls = [...new Set(candidates)];
+  ])];
   let lastErr = null;
-  for (const u of uniqueUrls) {
+  for (const url of candidates) {
     try {
-      const res = await fetch(u, options);
+      const res = await fetch(url, options);
       if (res) return res;
     } catch (e) {
       lastErr = e;
@@ -1104,80 +1568,107 @@ async function fetchWithFallback(endpoint, options = {}) {
   throw lastErr || new Error('Network request failed');
 }
 
-// DOM Elements
-const viewVoice        = document.getElementById('view-voice');
-const viewChat         = document.getElementById('view-chat');
-const tabChat          = document.getElementById('tab-chat');
-const tabVoice         = document.getElementById('tab-voice');
-const tabMute          = document.getElementById('tab-mute');
-const muteLabel        = document.getElementById('mute-label');
-const themeBtn         = document.getElementById('theme-btn');
-const themeIcon        = document.getElementById('theme-icon');
-const resetBtn         = document.getElementById('reset-btn');
+const appShell        = document.getElementById('app-shell');
+const sidebarScrim    = document.getElementById('sidebar-scrim');
+const menuToggle      = document.getElementById('menu-toggle');
+const workspaceTitle  = document.getElementById('workspace-title');
+const runtimePill     = document.getElementById('runtime-pill');
 
-const sphereStage      = document.getElementById('sphere-stage');
-const voiceWave        = document.getElementById('voice-wave');
-const voiceCardText    = document.getElementById('voice-card-text');
-const voiceCardTitle   = document.getElementById('voice-card-title');
-const voiceMainBtn     = document.getElementById('voice-main-btn');
-const voiceBtnLabel    = document.getElementById('voice-btn-label');
-const voiceStatusNote  = document.getElementById('voice-status-note');
+const navVoice        = document.getElementById('nav-voice');
+const navChat         = document.getElementById('nav-chat');
+const navEval         = document.getElementById('nav-eval');
+const mobileVoiceTab  = document.getElementById('mobile-voice-tab');
+const mobileChatTab   = document.getElementById('mobile-chat-tab');
+const mobileEvalTab   = document.getElementById('mobile-eval-tab');
+const viewVoice       = document.getElementById('view-voice');
+const viewChat        = document.getElementById('view-chat');
+const viewEval        = document.getElementById('view-eval');
 
-const chatStream       = document.getElementById('chat-stream');
-const chatInput        = document.getElementById('chat-input');
-const chatSendBtn      = document.getElementById('chat-send-btn');
-const chatMicBtn       = document.getElementById('chat-mic-btn');
+const runEvalBtn      = document.getElementById('run-eval-btn');
+const runEvalLabel    = document.getElementById('run-eval-label');
+const evalTableCard   = document.getElementById('eval-table-card');
+
+const muteBtn         = document.getElementById('mute-btn');
+const muteLabel       = document.getElementById('mute-label');
+const themeBtn        = document.getElementById('theme-btn');
+const themeIcon       = document.getElementById('theme-icon');
+const themeLabel      = document.getElementById('theme-label');
+const resetBtn        = document.getElementById('reset-btn');
+
+const voiceConsole    = document.getElementById('voice-console');
+const eqBars          = [...document.querySelectorAll('#eq-bars .eq-bar')];
+const voiceCardTitle  = document.getElementById('voice-card-title');
+const voiceCardMeta   = document.getElementById('voice-card-meta');
+const voiceCardText   = document.getElementById('voice-card-text');
+const voiceMainBtn    = document.getElementById('voice-main-btn');
+const voiceBtnLabel   = document.getElementById('voice-btn-label');
+const voiceStatusNote = document.getElementById('voice-status-note');
+
+const chatStream      = document.getElementById('chat-stream');
+const chatInput       = document.getElementById('chat-input');
+const chatSendBtn     = document.getElementById('chat-send-btn');
+const chatMicBtn      = document.getElementById('chat-mic-btn');
 
 let currentMode  = 'voice';
 let audioEnabled = true;
 let currentAudio = null;
 let isDarkTheme  = true;
 
-// ── Mode Switching ────────────────────────────────────────────────────────
-function setMode(mode) {
-  currentMode = mode;
-  if (mode === 'chat') {
-    viewVoice.classList.remove('active');
-    viewChat.classList.add('active');
-    tabChat.classList.add('active');
-    tabVoice.classList.remove('active');
-  } else {
-    viewChat.classList.remove('active');
-    viewVoice.classList.add('active');
-    tabVoice.classList.add('active');
-    tabChat.classList.remove('active');
-  }
+// ── Navigation & Responsive Drawer ────────────────────────────────────────
+function closeDrawer() {
+  appShell.classList.remove('drawer-open');
 }
 
-tabChat.addEventListener('click', () => setMode('chat'));
-tabVoice.addEventListener('click', () => setMode('voice'));
+menuToggle.addEventListener('click', () => appShell.classList.toggle('drawer-open'));
+sidebarScrim.addEventListener('click', closeDrawer);
 
-// ── Audio Toggle ──────────────────────────────────────────────────────────
-tabMute.addEventListener('click', () => {
+const VIEW_MAP = {
+  voice: { pane: viewVoice, nav: navVoice, mobile: mobileVoiceTab, title: 'Voice lookup' },
+  chat:  { pane: viewChat,  nav: navChat,  mobile: mobileChatTab,  title: 'Policy chat' },
+  eval:  { pane: viewEval,  nav: navEval,  mobile: mobileEvalTab,  title: 'Evaluation' },
+};
+
+function setMode(mode) {
+  currentMode = mode;
+  for (const [key, cfg] of Object.entries(VIEW_MAP)) {
+    const active = key === mode;
+    cfg.pane.classList.toggle('active', active);
+    cfg.nav.classList.toggle('active', active);
+    cfg.mobile.classList.toggle('active', active);
+  }
+  workspaceTitle.textContent = VIEW_MAP[mode].title;
+  closeDrawer();
+  if (mode === 'chat') chatInput.focus();
+}
+
+navVoice.addEventListener('click', () => setMode('voice'));
+navChat.addEventListener('click', () => setMode('chat'));
+navEval.addEventListener('click', () => setMode('eval'));
+mobileVoiceTab.addEventListener('click', () => setMode('voice'));
+mobileChatTab.addEventListener('click', () => setMode('chat'));
+mobileEvalTab.addEventListener('click', () => setMode('eval'));
+
+// ── Audio & Appearance Toggles ────────────────────────────────────────────
+muteBtn.addEventListener('click', () => {
   audioEnabled = !audioEnabled;
-  muteLabel.textContent = audioEnabled ? 'Audio: ON' : 'Audio: OFF';
-  tabMute.style.opacity = audioEnabled ? '1' : '0.6';
+  muteLabel.textContent = audioEnabled ? 'On' : 'Off';
   if (!audioEnabled) stopAudio();
 });
 
-// ── Theme Toggle (Clean SVG) ──────────────────────────────────────────────
 themeBtn.addEventListener('click', () => {
   isDarkTheme = !isDarkTheme;
   document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
-  if (isDarkTheme) {
-    themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-  } else {
-    themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-  }
+  themeLabel.textContent = isDarkTheme ? 'Dark' : 'Light';
+  themeIcon.innerHTML = isDarkTheme
+    ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+    : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
 });
 
-// ── Audio Stop & Fallback ─────────────────────────────────────────────────
+// ── Audio Output (Offline /tts -> Browser speechSynthesis fallback) ─────────
 function stopAudio() {
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); }
-  isSphereSpeaking = false;
-  sphereStage.classList.remove('speaking');
-  voiceWave.classList.remove('active');
+  voiceConsole.classList.remove('speaking');
 }
 
 function speakBrowserFallback(text) {
@@ -1185,11 +1676,9 @@ function speakBrowserFallback(text) {
   const clean = text.replace(/[*#_`]/g, '').replace(/Reference:[\s\S]*/i, '').trim() || text;
   const utter = new SpeechSynthesisUtterance(clean);
   utter.lang = 'en-IN';
-  isSphereSpeaking = true;
-  sphereStage.classList.add('speaking');
-  voiceWave.classList.add('active');
-  utter.onend = () => stopAudio();
-  utter.onerror = () => stopAudio();
+  voiceConsole.classList.add('speaking');
+  utter.onend = stopAudio;
+  utter.onerror = stopAudio;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utter);
 }
@@ -1197,82 +1686,93 @@ function speakBrowserFallback(text) {
 async function playTTS(text) {
   stopAudio();
   if (!audioEnabled) return;
-
   try {
     const res = await fetchWithFallback('/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text })
     });
-    if (!res.ok) throw new Error('Backend TTS error');
+    if (!res.ok) throw new Error('TTS unavailable');
     const blob = await res.blob();
-    const url  = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
     currentAudio = new Audio(url);
-
-    isSphereSpeaking = true;
-    sphereStage.classList.add('speaking');
-    voiceWave.classList.add('active');
-
+    voiceConsole.classList.add('speaking');
     currentAudio.onended = () => { stopAudio(); URL.revokeObjectURL(url); };
     currentAudio.onerror = () => { stopAudio(); speakBrowserFallback(text); };
-    currentAudio.play();
-  } catch {
+    await currentAudio.play();
+  } catch (err) {
+    if (err && err.name === 'NotAllowedError') {
+      stopAudio();
+      return;
+    }
     speakBrowserFallback(text);
   }
 }
 
-// ── Render Response formatting ────────────────────────────────────────────
-function formatAnswerHtml(raw) {
-  if (raw.trim() === 'Not found') {
-    return `<div class="not-found-badge">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Not found
-    </div>`;
-  }
-  let html = raw.replace(/\n/g, '<br>');
-  if (html.includes('Reference:')) {
-    const [before, after] = html.split('Reference:');
-    html = before.trim() + `<div class="ref-badge">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span><strong>Reference:</strong> ${after.trim()}</span>
-    </div>`;
-  }
-  return html;
+// ── Safe Response Formatting ──────────────────────────────────────────────
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-// ── Append to Chat Stream (NO REPLAY BUTTON) ───────────────────────────────
+function isNotFoundText(raw) {
+  return raw.trim().replace(/[.!]+$/, '').toLowerCase() === 'not found';
+}
+
+function formatBodyChips(html) {
+  return html.replace(/\[Source:\s*[^|\]]+\|\s*(Page\s+\d+)\]/gi, '<span class="source-tag">$1</span>');
+}
+
+function formatAnswerHtml(raw) {
+  if (isNotFoundText(raw)) {
+    return `<span class="not-found-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Not found
+    </span>`;
+  }
+  const safe = escapeHtml(raw.trim()).replace(/\n/g, '<br>');
+  const refIdx = safe.indexOf('Reference:');
+  if (refIdx === -1) return formatBodyChips(safe);
+
+  const body = formatBodyChips(safe.slice(0, refIdx).replace(/(<br>)+$/i, '').trim());
+  const rawCitation = safe.slice(refIdx + 'Reference:'.length).trim();
+  const citation = formatBodyChips(rawCitation);
+  return `${body}<div class="ref-badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span><span class="ref-label">Reference:</span> ${citation}</span>
+  </div>`;
+}
+
+// ── Chat Stream Rendering ─────────────────────────────────────────────────
 function appendUserMsg(text) {
-  const d = document.createElement('div');
-  d.className = 'msg-wrap user';
-  d.innerHTML = `<div class="msg-avatar">YOU</div><div class="msg-bubble">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
-  chatStream.appendChild(d);
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+  row.innerHTML = `<div class="msg-bubble">${escapeHtml(text)}</div><div class="msg-badge">YOU</div>`;
+  chatStream.appendChild(row);
   chatStream.scrollTop = chatStream.scrollHeight;
 }
 
 function appendBotMsg(raw) {
-  const d = document.createElement('div');
-  d.className = 'msg-wrap bot';
-
-  const bbl = document.createElement('div');
-  bbl.className = 'msg-bubble';
-  bbl.innerHTML = formatAnswerHtml(raw);
-
-  d.innerHTML = '<div class="msg-avatar">AI</div>';
-  d.appendChild(bbl);
-  chatStream.appendChild(d);
+  const row = document.createElement('div');
+  row.className = 'msg-row bot';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = formatAnswerHtml(raw);
+  row.innerHTML = '<div class="msg-badge">HR</div>';
+  row.appendChild(bubble);
+  chatStream.appendChild(row);
   chatStream.scrollTop = chatStream.scrollHeight;
 }
 
 function showThinking() {
-  const d = document.createElement('div');
-  d.id = 'thinking-indicator';
-  d.className = 'msg-wrap bot';
-  d.innerHTML = `<div class="msg-avatar">AI</div>
+  const row = document.createElement('div');
+  row.id = 'thinking-indicator';
+  row.className = 'msg-row bot';
+  row.innerHTML = `<div class="msg-badge">HR</div>
     <div class="thinking-card">
-      <div class="dot-bounce"><span></span><span></span><span></span></div>
-      <span>Consulting HR Manual...</span>
+      <span class="thinking-dots"><span></span><span></span><span></span></span>
+      <span>Searching manual</span>
     </div>`;
-  chatStream.appendChild(d);
+  chatStream.appendChild(row);
   chatStream.scrollTop = chatStream.scrollHeight;
 }
 
@@ -1280,7 +1780,7 @@ function hideThinking() {
   document.getElementById('thinking-indicator')?.remove();
 }
 
-// ── Unified Question Handler ──────────────────────────────────────────────
+// ── Question Submission ───────────────────────────────────────────────────
 async function askQuestion(query, fromVoice = false) {
   query = (query || '').trim();
   if (!query) return;
@@ -1291,8 +1791,8 @@ async function askQuestion(query, fromVoice = false) {
   chatSendBtn.disabled = true;
 
   if (fromVoice) {
-    voiceCardTitle.textContent = 'Searching Manual...';
-    voiceCardText.textContent = `"${query}"`;
+    voiceCardTitle.textContent = 'Searching manual';
+    voiceCardText.textContent = query;
   }
   showThinking();
 
@@ -1311,92 +1811,184 @@ async function askQuestion(query, fromVoice = false) {
       return;
     }
 
-    const { answer } = await res.json();
+    const { answer, top_score } = await res.json();
     appendBotMsg(answer);
 
-    // Update Voice View Card
-    voiceCardTitle.textContent = answer.trim() === 'Not found' ? 'Not found' : 'Policy Answer';
+    voiceCardTitle.textContent = isNotFoundText(answer) ? 'Policy lookup' : 'Policy answer';
+    voiceCardMeta.textContent = typeof top_score === 'number'
+      ? `HR Manual · Score ${top_score.toFixed(2)}`
+      : 'HR Manual · 79 pp';
     voiceCardText.innerHTML = formatAnswerHtml(answer);
-
-    // Trigger voice audio output
     playTTS(answer);
   } catch {
     hideThinking();
-    const err = 'Unable to connect to server. Ensure FastAPI is running on port 8000.';
+    const err = 'Unable to connect to local server on port 8000.';
     appendBotMsg(err);
     if (fromVoice) voiceCardText.textContent = err;
   } finally {
     chatSendBtn.disabled = false;
-    chatInput.focus();
+    if (currentMode === 'chat') chatInput.focus();
   }
 }
 
-// ── Speech-to-Text Setup with Graceful Network Handling ────────────────────
-const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null;
+// ── Offline Speech-to-Text via MediaRecorder + Faster-Whisper (/stt) ──────
+let mediaRecorder = null;
+let audioChunks = [];
+let activeStream = null;
+let silenceTimer = null;
+let audioCtx = null;
+let rafId = null;
 let isListening = false;
 
-if (SpeechRec) {
-  recognition = new SpeechRec();
-  recognition.lang = 'en-IN';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = () => {
-    isListening = true;
-    isSphereListening = true;
-    voiceMainBtn.classList.add('listening');
-    chatMicBtn.classList.add('recording');
-    voiceBtnLabel.textContent = 'Listening… Speak Now';
-    voiceStatusNote.textContent = 'Listening to your HR question...';
-  };
-
-  recognition.onresult = (e) => {
-    const transcript = e.results[0][0].transcript;
-    voiceStatusNote.textContent = `Heard: "${transcript}"`;
-    askQuestion(transcript, currentMode === 'voice');
-  };
-
-  recognition.onerror = (e) => {
-    if (e.error === 'network') {
-      voiceStatusNote.textContent = 'Speech notice: Browser blocked cloud speech service. Type question or check permissions.';
-    } else {
-      voiceStatusNote.textContent = `Speech notice: ${e.error}`;
-    }
-    setTimeout(() => { voiceStatusNote.textContent = 'Voice and text synchronized'; }, 4000);
-  };
-
-  recognition.onend = () => {
-    isListening = false;
-    isSphereListening = false;
-    voiceMainBtn.classList.remove('listening');
-    chatMicBtn.classList.remove('recording');
-    voiceBtnLabel.textContent = 'Start Talking';
-  };
-
-  function toggleSpeech() {
-    if (isListening) {
-      recognition.stop();
-    } else {
-      stopAudio();
-      try {
-        recognition.start();
-      } catch (err) {
-        voiceStatusNote.textContent = 'Mic busy, please tap again.';
-      }
-    }
+function resetListeningUI() {
+  isListening = false;
+  voiceConsole.classList.remove('listening');
+  voiceMainBtn.classList.remove('listening');
+  chatMicBtn.classList.remove('recording');
+  voiceBtnLabel.textContent = 'Start listening';
+  eqBars.forEach(bar => { bar.style.height = ''; });
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+  if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+  if (activeStream) {
+    activeStream.getTracks().forEach(t => t.stop());
+    activeStream = null;
   }
-
-  voiceMainBtn.addEventListener('click', toggleSpeech);
-  chatMicBtn.addEventListener('click', toggleSpeech);
-  document.getElementById('voice-sphere-canvas').addEventListener('click', toggleSpeech);
-} else {
-  voiceBtnLabel.textContent = 'Speech not supported';
-  chatMicBtn.style.opacity = '0.35';
-  voiceStatusNote.textContent = 'Voice input requires Chrome, Edge, or Safari';
 }
 
-// ── Chat Input Events ─────────────────────────────────────────────────────
+function stopAndTranscribe() {
+  if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+    resetListeningUI();
+    return;
+  }
+  mediaRecorder.stop();
+}
+
+async function startOfflineRecording() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    voiceStatusNote.textContent = 'Microphone requires localhost browser permission';
+    return;
+  }
+
+  stopAudio();
+  try {
+    activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    voiceStatusNote.textContent = 'Microphone access denied — type in Policy chat';
+    return;
+  }
+
+  const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
+    .find(m => MediaRecorder.isTypeSupported(m)) || '';
+  audioChunks = [];
+  mediaRecorder = mime ? new MediaRecorder(activeStream, { mimeType: mime }) : new MediaRecorder(activeStream);
+
+  isListening = true;
+  voiceConsole.classList.add('listening');
+  voiceMainBtn.classList.add('listening');
+  chatMicBtn.classList.add('recording');
+  voiceBtnLabel.textContent = 'Listening · Tap to send';
+  voiceStatusNote.textContent = 'Recording locally';
+
+  mediaRecorder.ondataavailable = (e) => {
+    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+  };
+
+  mediaRecorder.onstop = async () => {
+    const mimeType = mediaRecorder.mimeType || mime || 'audio/webm';
+    const blob = new Blob(audioChunks, { type: mimeType });
+    resetListeningUI();
+
+    if (blob.size < 256) {
+      voiceStatusNote.textContent = 'No audio captured';
+      return;
+    }
+
+    voiceStatusNote.textContent = 'Transcribing with local Whisper';
+    try {
+      const res = await fetchWithFallback('/stt', {
+        method: 'POST',
+        headers: { 'Content-Type': mimeType },
+        body: blob
+      });
+      if (!res.ok) throw new Error('STT failed');
+      const { text } = await res.json();
+      const transcript = (text || '').trim();
+      if (!transcript) {
+        voiceStatusNote.textContent = 'No speech detected';
+        return;
+      }
+      voiceStatusNote.textContent = `Heard: ${transcript}`;
+      askQuestion(transcript, currentMode === 'voice');
+    } catch {
+      voiceStatusNote.textContent = 'Offline transcription failed';
+    }
+  };
+
+  mediaRecorder.start(250);
+
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioCtx();
+    const source = audioCtx.createMediaStreamSource(activeStream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    let speechDetected = false;
+    let lastLoudAt = performance.now();
+    const startedAt = performance.now();
+
+    const monitor = () => {
+      if (!isListening) return;
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) {
+        const v = (data[i] - 128) / 128;
+        sum += v * v;
+      }
+      const rms = Math.sqrt(sum / data.length);
+      const level = Math.min(1, rms * 8);
+      eqBars.forEach((bar, idx) => {
+        const weight = 1 - Math.abs(idx - 3) * 0.15;
+        bar.style.height = `${Math.max(4, Math.round(6 + level * 14 * weight))}px`;
+      });
+
+      const now = performance.now();
+      if (rms > 0.025) {
+        speechDetected = true;
+        lastLoudAt = now;
+      }
+      if ((speechDetected && now - lastLoudAt > 1800) || (now - startedAt > 20000)) {
+        stopAndTranscribe();
+        return;
+      }
+      rafId = requestAnimationFrame(monitor);
+    };
+    rafId = requestAnimationFrame(monitor);
+  } catch {
+    silenceTimer = setTimeout(stopAndTranscribe, 15000);
+  }
+}
+
+function toggleSpeech() {
+  if (isListening) stopAndTranscribe();
+  else startOfflineRecording();
+}
+
+voiceMainBtn.addEventListener('click', toggleSpeech);
+voiceConsole.addEventListener('click', toggleSpeech);
+chatMicBtn.addEventListener('click', toggleSpeech);
+
+document.addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || currentMode !== 'voice') return;
+  const tag = (document.activeElement?.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
+  e.preventDefault();
+  toggleSpeech();
+});
+
+// ── Chat Composer & Topic Shortcuts ───────────────────────────────────────
 chatSendBtn.addEventListener('click', () => askQuestion(chatInput.value, false));
 chatInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
@@ -1405,28 +1997,110 @@ chatInput.addEventListener('keydown', (e) => {
   }
 });
 
-// ── Quick Topics Pills ────────────────────────────────────────────────────
 document.querySelectorAll('.topic-pill').forEach(btn => {
   btn.addEventListener('click', () => {
-    const q = btn.dataset.q;
-    askQuestion(q, false);
     setMode('chat');
+    askQuestion(btn.dataset.q, false);
   });
 });
 
-// ── Reset Conversation ────────────────────────────────────────────────────
 resetBtn.addEventListener('click', async () => {
   stopAudio();
   try { await fetchWithFallback('/reset', { method: 'POST' }); } catch {}
-  chatStream.innerHTML = `<div class="msg-wrap bot">
-    <div class="msg-avatar">AI</div>
-    <div class="msg-bubble">Conversation cleared. What HR policy would you like to check?</div>
+  chatStream.innerHTML = `<div class="msg-row bot">
+    <div class="msg-badge">HR</div>
+    <div class="msg-bubble">Session cleared. Ask any Enso Group HR policy question to begin.</div>
   </div>`;
-  voiceCardTitle.textContent = 'Assistant Ready';
-  voiceCardText.textContent = 'Tap the button below or the sphere to ask any HR policy question by voice.';
-  voiceStatusNote.textContent = 'Conversation reset successfully.';
+  voiceCardTitle.textContent = 'Ready';
+  voiceCardMeta.textContent = 'HR Manual · 79 pp';
+  voiceCardText.textContent = 'Start listening or switch to Policy chat to verify leave, probation, and benefit rules.';
+  voiceStatusNote.textContent = 'Session cleared';
+  closeDrawer();
 });
 
+fetchWithFallback('/health').then(r => r.json()).then(info => {
+  if (info && info.model) {
+    const modeLabel = info.offline ? 'Offline' : 'Online';
+    runtimePill.textContent = info.reranker
+      ? `${modeLabel} · ${info.model} · Rerank`
+      : `${modeLabel} · ${info.model}`;
+  }
+}).catch(() => {
+  runtimePill.textContent = 'Server offline';
+});
+
+// ── RAG Evaluation Rendering & Runner ─────────────────────────────────────
+function formatMetric(val, digits = 2) {
+  return typeof val === 'number' ? val.toFixed(digits) : '—';
+}
+
+function scoreClass(val, expectedGood = 1) {
+  if (typeof val !== 'number') return 'score-mute';
+  return Math.abs(val - expectedGood) < 0.25 ? 'score-good' : 'score-bad';
+}
+
+function renderEvaluation(report) {
+  if (!report || !report.summary || !report.results || !report.results.length) return;
+  const s = report.summary;
+  document.getElementById('stat-hit').textContent = formatMetric(s['Hit Rate at K']);
+  document.getElementById('stat-mrr').textContent = formatMetric(s['MRR']);
+  document.getElementById('stat-ground').textContent = formatMetric(s['Groundedness']);
+  document.getElementById('stat-correct').textContent = formatMetric(s['Correctness']);
+  document.getElementById('stat-refusal').textContent = formatMetric(s['Refusal Accuracy']);
+  document.getElementById('stat-refusal-sub').textContent = `Refusal rate ${formatMetric(s['Refusal Rate'])}`;
+  document.getElementById('stat-delay').textContent = s['Average Delay (seconds)'] != null ? `${s['Average Delay (seconds)'].toFixed(2)}s` : '—';
+  document.getElementById('stat-cost').textContent = `$${(s['Average Cost'] || 0).toFixed(2)} offline cost`;
+
+  const rowsHtml = report.results.map((r, idx) => {
+    const refMatch = Number(Boolean(r.refusal) === Boolean(r.expected_refusal));
+    return `<tr>
+      <td>
+        <div class="eval-q">${idx + 1}. ${escapeHtml(r.question)}</div>
+        <div class="eval-reason">${escapeHtml(r.judge_reason || r.answer || '')}</div>
+      </td>
+      <td class="num ${scoreClass(r.hit_rate_at_k, 1)}">${r.hit_rate_at_k === null ? '—' : r.hit_rate_at_k}</td>
+      <td class="num ${scoreClass(r.mrr, 1)}">${formatMetric(r.mrr)}</td>
+      <td class="num ${scoreClass(r.groundedness, 1)}">${formatMetric(r.groundedness)}</td>
+      <td class="num ${scoreClass(r.correctness, 1)}">${formatMetric(r.correctness)}</td>
+      <td class="num ${scoreClass(refMatch, 1)}">${r.refusal}</td>
+      <td class="num">${typeof r.delay_seconds === 'number' ? `${r.delay_seconds.toFixed(1)}s` : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  evalTableCard.innerHTML = `<table class="eval-table">
+    <thead>
+      <tr>
+        <th>Question</th>
+        <th class="num">Hit</th>
+        <th class="num">MRR</th>
+        <th class="num">Ground</th>
+        <th class="num">Correct</th>
+        <th class="num">Refusal</th>
+        <th class="num">Delay</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>`;
+}
+
+runEvalBtn.addEventListener('click', async () => {
+  runEvalBtn.disabled = true;
+  runEvalLabel.textContent = 'Running';
+  evalTableCard.innerHTML = '<div class="eval-empty">Scoring 5 benchmark queries locally (retrieval, refusal guard, and 0–1 judge)</div>';
+  try {
+    const res = await fetchWithFallback('/evaluate', { method: 'POST' });
+    if (!res.ok) throw new Error('Evaluation error');
+    const report = await res.json();
+    renderEvaluation(report);
+  } catch {
+    evalTableCard.innerHTML = '<div class="eval-empty">Evaluation failed. Confirm local server and Ollama are running.</div>';
+  } finally {
+    runEvalBtn.disabled = false;
+    runEvalLabel.textContent = 'Run evaluation';
+  }
+});
+
+fetchWithFallback('/evaluate').then(r => r.json()).then(renderEvaluation).catch(() => {});
 </script>
 </body>
 </html>

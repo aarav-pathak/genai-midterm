@@ -1,18 +1,26 @@
 import os
 import re
 import asyncio
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 from langchain_core.messages import HumanMessage, AIMessage
 
-from ask import ask_hr_question
+from ask import ask_hr_with_metadata
+from evaluation import run_evaluation
+from offline_runtime import (
+    DEFAULT_LOCAL_RERANKER_MODEL,
+    DEFAULT_OLLAMA_MODEL,
+    is_offline_mode,
+    synthesize_speech_offline,
+    transcribe_audio_bytes,
+)
 
 app = FastAPI(
     title="Enso Group HR Policy Assistant API",
-    description="Grounded HR Assistant powered by LangChain, ChromaDB, and Google Gemini",
-    version="2.0.0",
+    description="Grounded HR Assistant powered by LangChain, ChromaDB, and local/cloud LLMs",
+    version="2.1.0",
 )
 
 app.add_middleware(
@@ -23,18 +31,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ponytail: single in-memory session; key by session_id for multi-user concurrency
 chat_history: list = []
+last_evaluation: dict | None = None
+
+_STT_EXT_BY_MIME = {
+    "wav": ".wav",
+    "mp4": ".mp4",
+    "m4a": ".mp4",
+    "aac": ".mp4",
+    "ogg": ".ogg",
+}
 
 
 def clean_for_tts(text: str) -> str:
-    """Strip markdown symbols so TTS reads naturally."""
-    text = re.sub(r'\*+', '', text)
-    text = re.sub(r'#+\s*', '', text)
-    text = re.sub(r'_+', '', text)
-    text = re.sub(r'`+', '', text)
-    text = re.sub(r'-\s+', '', text)
-    text = re.sub(r'\s+', ' ', text)
-    return text.strip()
+    """Strip markdown and citation tags so TTS reads naturally."""
+    spoken = re.sub(r'\[Source:[^\]]*\]', '', text, flags=re.IGNORECASE)
+    spoken = re.sub(r'\bReference:.*$', '', spoken, flags=re.IGNORECASE | re.DOTALL)
+    for pattern in (r'\*+', r'#+\s*', r'_+', r'`+', r'-\s+'):
+        spoken = re.sub(pattern, '', spoken)
+    spoken = re.sub(r'\s+', ' ', spoken).strip()
+    return spoken or re.sub(r'\s+', ' ', text).strip()
 
 
 class QuestionRequest(BaseModel):
@@ -52,18 +69,41 @@ def ask_endpoint(payload: QuestionRequest):
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
     try:
-        answer = ask_hr_question(question, history=chat_history)
+        result = ask_hr_with_metadata(question, history=chat_history)
+        answer = result["answer"]
         chat_history.append(HumanMessage(content=question))
         chat_history.append(AIMessage(content=answer))
-        return {"answer": answer}
+        return {
+            "answer": answer,
+            "top_score": result["top_score"],
+            "sources": result["sources"],
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── POST /stt ─────────────────────────────────────────────────────────────────
+@app.post("/stt")
+async def stt_endpoint(request: Request):
+    """Offline Speech-to-Text via local Faster-Whisper."""
+    audio_bytes = await request.body()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="Audio payload cannot be empty.")
+
+    content_type = request.headers.get("content-type", "").lower()
+    ext = next((suffix for key, suffix in _STT_EXT_BY_MIME.items() if key in content_type), ".webm")
+
+    try:
+        transcript = await asyncio.to_thread(transcribe_audio_bytes, audio_bytes, f"audio{ext}")
+        return {"text": transcript}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Offline STT failed: {e}")
 
 
 # ── POST /tts ─────────────────────────────────────────────────────────────────
 @app.post("/tts")
 async def tts_endpoint(payload: TTSRequest):
-    """Neural TTS: ElevenLabs primary → edge-tts fallback."""
+    """Speech synthesis: local macOS offline TTS in offline mode; cloud neural TTS in online mode."""
     text = clean_for_tts(payload.text)
     if not text:
         raise HTTPException(status_code=400, detail="Text cannot be empty.")
@@ -72,9 +112,16 @@ async def tts_endpoint(payload: TTSRequest):
     if text.strip().lower() == "not found":
         text = "Not found."
 
+    if is_offline_mode():
+        try:
+            audio_bytes, media_type = await asyncio.to_thread(synthesize_speech_offline, text)
+            return Response(content=audio_bytes, media_type=media_type)
+        except Exception as off_err:
+            raise HTTPException(status_code=500, detail=f"Offline TTS unavailable: {off_err}")
+
     api_key = os.getenv("ELEVENLABS_API_KEY")
 
-    # PRIMARY: ElevenLabs neural TTS
+    # PRIMARY (online): ElevenLabs neural TTS
     if api_key:
         try:
             from elevenlabs.client import ElevenLabs
@@ -91,7 +138,7 @@ async def tts_endpoint(payload: TTSRequest):
         except Exception as el_err:
             print(f"[TTS] ElevenLabs failed ({el_err}), falling back to edge-tts")
 
-    # FALLBACK: edge-tts (Microsoft Neural, free)
+    # FALLBACK (online): edge-tts (Microsoft Neural, free)
     try:
         import edge_tts
         communicate = edge_tts.Communicate(text, voice="en-IN-NeerjaNeural")
@@ -103,7 +150,7 @@ async def tts_endpoint(payload: TTSRequest):
     except Exception as et_err:
         print(f"[TTS] edge-tts failed ({et_err}), falling back to gTTS")
 
-    # FALLBACK 2: gTTS (Google TTS)
+    # FALLBACK 2 (online): gTTS (Google TTS)
     try:
         import io
         from gtts import gTTS
@@ -114,6 +161,36 @@ async def tts_endpoint(payload: TTSRequest):
         return Response(content=fp.read(), media_type="audio/mpeg")
     except Exception as gtts_err:
         raise HTTPException(status_code=500, detail=f"TTS unavailable: {gtts_err}")
+
+
+# ── GET / POST /evaluate ──────────────────────────────────────────────────────
+@app.get("/evaluate")
+def get_evaluation():
+    """Return the latest cached RAG evaluation report."""
+    return last_evaluation or {"results": [], "summary": None}
+
+
+@app.post("/evaluate")
+async def trigger_evaluation():
+    """Run offline retrieval, refusal, and 0-1 groundedness/correctness evaluation."""
+    global last_evaluation
+    try:
+        report = await asyncio.to_thread(run_evaluation)
+        last_evaluation = report
+        return report
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Evaluation failed: {e}")
+
+
+# ── GET /health ───────────────────────────────────────────────────────────────
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "offline": is_offline_mode(),
+        "model": os.getenv("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL) if is_offline_mode() else os.getenv("MODEL_NAME", "gemini-3.1-flash-lite"),
+        "reranker": os.getenv("LOCAL_RERANKER_MODEL", DEFAULT_LOCAL_RERANKER_MODEL),
+    }
 
 
 # ── POST /reset ────────────────────────────────────────────────────────────────

@@ -2,8 +2,13 @@ langchain
 langchain-core
 langchain-community
 langchain-google-genai
+langchain-huggingface
 langchain-chroma
 chromadb
+numpy
+sentence-transformers
+ollama
+faster-whisper
 pypdf
 python-dotenv
 fastapi

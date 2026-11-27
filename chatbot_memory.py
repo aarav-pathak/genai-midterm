@@ -1,28 +1,20 @@
-import os
 import sys
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import HumanMessage, AIMessage
 
+from offline_runtime import create_chat_llm, is_offline_mode
+
 # Load environment variables from .env file
 load_dotenv()
 
-# Retrieve API key and Model Name from environment
-api_key = os.getenv("GEMINI_API_KEY")
-model_name = os.getenv("MODEL_NAME", "gemini-3.5-flash")
-
-if not api_key:
-    print("Error: GEMINI_API_KEY not found in environment or .env file.")
+# Initialize chat model with temperature=0.0 (local Ollama offline by default, Gemini online)
+try:
+    llm = create_chat_llm(temperature=0.0)
+except Exception as e:
+    print(f"Error initializing chat model: {e}")
     sys.exit(1)
-
-# Initialize Google Generative AI chat model with temperature=0.0
-llm = ChatGoogleGenerativeAI(
-    model=model_name,
-    google_api_key=api_key,
-    temperature=0.0,
-)
 
 # Chat prompt template with system instruction, conversation history, and human question
 prompt = ChatPromptTemplate.from_messages([
